@@ -1,0 +1,498 @@
+FET 7.14.2 - MODIFICĂRI PROPUSE LA INTERFAȚĂ ȘI LA PORNIREA GENERĂRII
+Descriere pentru autorul programului
+28 decembrie 2026
+
+
+CUPRINS
+
+ 1. Pe scurt
+ 2. Fișierele modificate și cele noi
+ 3. Modificările din engine/
+ 4. Orarul interactiv
+ 5. Fereastra principală
+ 6. Introducerea rapidă a datelor
+ 7. Fereastra de generare și căutările paralele
+ 8. Verificarea datelor
+ 9. Repararea orarului
+10. Mai puține conflicte
+11. Păstrarea orarului
+12. Excel și suplinirea
+13. Tipărirea în PDF
+14. Ce s-a testat și ce nu
+15. Limitări și puncte de verificat
+16. Cum se aplică și cum se compilează
+17. Ce se poate prelua separat
+18. Origine și licență
+
+
+1. PE SCURT
+
+Modificările pornesc de la sursa oficială FET 7.14.2. Scopul lor este ca un utilizator
+obișnuit să introducă datele, să genereze și să corecteze orarul dintr-o singură fereastră.
+
+Ce se adaugă:
+  - un orar interactiv, în care activitățile se mută cu mouse-ul;
+  - o fereastră principală cu butoane mari și cu orarul întregii școli;
+  - introducerea rapidă a datelor, inclusiv lipite dintr-o foaie de calcul;
+  - o fereastră de generare mai simplă, cu mai multe căutări în paralel și cu un număr
+    maxim de conflicte acceptate;
+  - motorul de generare mai rapid al lui pookey (vezi capitolul 7);
+  - verificarea datelor înainte de generare;
+  - repararea unui orar existent după o schimbare;
+  - tipărirea în PDF, cu previzualizare, și exportul în Excel;
+  - îmbunătățirea unui orar complet, cu mai puține conflicte;
+  - păstrarea automată a ultimului orar al fiecărui fișier;
+  - suplinirea profesorilor absenți.
+
+Ce NU se schimbă:
+  - verificarea constrângerilor: funcțiile fitness() sunt cele oficiale;
+  - formatul fișierelor .fet: nu există câmpuri sau constrângeri noi;
+  - ferestrele existente: toate rămân accesibile din meniuri, iar fereastra principală
+    clasică se poate reactiva dintr-o opțiune.
+
+
+2. FIȘIERELE MODIFICATE ȘI CELE NOI
+
+Total: 30 de fișiere noi (circa 10200 de linii) și 16 fișiere existente modificate.
+
+Fișiere noi (linii în .cpp + .h):
+  engine/generate_bits.h (pookey)              256
+  engine/generate_checks.h (pookey)            427
+  engine/manualmovecheck                 48 +   42   verificarea unei mutări manuale
+  interface/timetableinteractiveform   2498 +  357   orarul interactiv
+  interface/mainworkspace               536 +   81   fereastra principală
+  interface/quickdataform              1533 +  165   introducerea rapidă
+  interface/generationprogress          355 +  113   progresul generării
+  interface/parallelgeneration          308 +  123   căutările paralele
+  interface/datacheckform               335 +   44   verificarea datelor
+  interface/timetablerepair             508 +   47   repararea orarului
+  interface/timetableprint              557 +  135   PDF și previzualizare
+  interface/conflictreducer             455 +  111   mai puține conflicte
+  interface/improveform                 172 +   49   fereastra Îmbunătățește
+  interface/timetablekeeper             101 +   36   păstrarea orarului
+  interface/timetableexcel              324 +   54   exportul în Excel
+  interface/substitutionform            351 +   70   suplinirea
+
+Fișiere existente (linii adăugate / șterse):
+  engine/CMakeLists.txt                       2 /    0
+  engine/generate.cpp                      1392 /  672   (pookey)
+  engine/generate.h                          89 /    1   (pookey)
+  engine/spaceconstraint.cpp                  4 /    0
+  engine/timeconstraint.cpp                   4 /    0
+  engine/timetable_defs.cpp                  12 /    8   (pookey)
+  interface/CMakeLists.txt                   13 /    0
+  interface/fetmainform.cpp                  61 /    0
+  interface/fetmainform.h                     2 /    0
+  interface/fetmainform_template.ui          19 /    0
+  interface/timetablegenerateform.cpp       114 /   21
+  interface/timetablegenerateform.h          14 /    1
+  interface/utilities.cpp                    15 /    0
+  src-cl.pro                                  3 /    2
+  src.pro                                    29 /    2
+  translations/fet_ro.ts                   1344 /    0
+
+Acțiunile noi din meniuri:
+  Date > Introducere rapidă a datelor   Ctrl+Shift+D
+  Orar > Orar interactiv                Ctrl+Shift+I
+
+
+3. MODIFICĂRILE DIN ENGINE/
+
+În afară de motorul lui pookey (7.4), aceasta este singura intervenție în engine/.
+
+Problema: funcțiile fitness() ale constrângerilor verifică prin assert că o constrângere
+de 100% este respectată. Pentru un orar generat este mereu adevărat. Orarul interactiv
+trebuie însă să întrebe "ce s-ar întâmpla dacă mut activitatea aici?", iar răspunsul poate
+fi "se încalcă o constrângere de 100%". Cu assert-ul obișnuit, programul s-ar opri.
+
+Soluția: timeconstraint.cpp și spaceconstraint.cpp includ, ca ultim fișier,
+manualmovecheck.h, care redefinește assert astfel:
+  - cât timp există un obiect ManualMoveCheck, un assert care nu se verifică este doar
+    numărat (nFailures());
+  - în rest, comportamentul este cel cunoscut: mesaj pe stderr și abort().
+
+Urmări:
+  - nu a fost modificată nicio funcție fitness();
+  - se folosește numai din firul interfeței și numai când nu rulează o generare, fiindcă
+    fitness() folosește matrice statice;
+  - în cele două fișiere, assert rămâne activ chiar dacă se compilează cu NDEBUG.
+
+O alternativă mai curată ar fi ca fitness() să primească un parametru care spune că
+orarul poate încălca constrângeri de 100%. Ar cere însă modificarea tuturor
+constrângerilor, așa că nu am făcut-o.
+
+
+4. ORARUL INTERACTIV (timetableinteractiveform)
+
+Un tabel cu toate rândurile de un fel (ani, grupe, subgrupe, profesori sau săli) și cu
+toată săptămâna pe coloane. Culorile pot fi după materie sau profesori.
+
+Mutarea unei activități
+În timpul tragerii, fiecare poziție a rândului este marcată:
+  - liber:       nu se încalcă nimic;
+  - atenție:     se încalcă o constrângere sub 100%;
+  - schimb:      activitatea de acolo poate veni în locul celei mutate;
+  - scoate:      acolo sunt activități care pot fi scoase din orar;
+  - imposibil:   s-ar încălca o constrângere de 100% sau o activitate este blocată.
+Motivele sunt scrise sub orar.
+
+Suprapuneri
+Dacă activitatea este lăsată peste altele, apare un meniu cu lista suprapunerilor și cu
+opțiunile "Scoate suprapunerile și pune activitatea" și "Anulare". Activitățile scoase
+ajung în zona celor neplasate, de unde pot fi trase înapoi în orar.
+
+Cum se hotărăște dacă o poziție este bună
+  1. Se caută suprapunerile de profesori, subgrupe și săli în matricele orarului.
+  2. Dacă sala este ocupată, se caută altă sală liberă dintre cele permise de
+     constrângeri (activitiesPreferredRoomsList și activitiesHomeRoomsHomeRooms). Pentru
+     sălile virtuale se caută câte o sală reală diferită din fiecare set.
+  3. Mutarea se face pe o copie (Solution) și se apelează fitness(). Se compară numărul
+     de assert-uri nerespectate și lista conflictelor cu cele dinaintea mutării.
+Deci regulile sunt cele din FET, nu o a doua implementare a constrângerilor.
+
+Aplicarea mutării
+Se construiește o nouă Solution, se apelează fitness() și apoi
+TimetableExport::getStudentsTeachersRoomsBuildingsTimetable(). Se actualizează și textul
+conflictelor, iar celelalte ferestre cu orare se actualizează prin
+updateAllTimetableViewDialogs().
+
+Alte funcții: anulare și refacere, blocare cu dublu clic, filtru după nume, mărime
+reglabilă.
+
+Blocarea: activitățile blocate nu se mută decât dacă utilizatorul bifează "Permite mutarea
+activităților blocate"; atunci blocarea se mută odată cu ele. Cele blocate permanent nu se
+mută niciodată, iar cele blocate nu pot fi scoase de alte activități.
+
+
+5. FEREASTRA PRINCIPALĂ (mainworkspace)
+
+MainWorkspace devine widget-ul central al FetMainForm, iar cel obișnuit este păstrat în
+interiorul lui. Conține o bară cu butoane mari și orarul interactiv.
+
+Butoanele: Nou, Deschide, Salvează, PDF, Excel, Introducere, Materii, Clase, Săli, Profesori,
+Activități, Constrângeri, Verifică, Generează, Repară, Îmbunătățește, Conflicte,
+Salvează orarul, Suplinire, Ajutor.
+Majoritatea pornesc acțiunile existente din FetMainForm. Noi sunt PDF, Excel, Introducere,
+Verifică, Repară, Îmbunătățește și Suplinire.
+
+Înainte de generare se văd rândurile și numărul de ore de plasat. Opțiunea "Fereastra
+principală cu orarul" din meniul Setări readuce fereastra clasică.
+
+Pictogramele sunt desenate în cod (QPainter), deci nu sunt preluate din alt program.
+
+
+6. INTRODUCEREA RAPIDĂ A DATELOR (quickdataform)
+
+Un dialog cu trei file.
+
+Încadrare
+  - Un tabel cu clasa, materia, profesorul, orele pe săptămână, împărțirea și sala.
+  - Se pot lipi rânduri copiate dintr-o foaie de calcul; rândul cu titluri este sărit.
+  - "5A+5B" înseamnă o lecție comună, iar "5A;5B" câte o lecție separată.
+  - Împărțirea poate fi scrisă (2+1+1) sau este propusă automat.
+  - Numele noi și numele foarte asemănătoare cu cele existente sunt semnalate.
+  - Datele se adaugă numai la apăsarea butonului. Se creează anii, materiile, profesorii,
+    sălile și activitățile care lipsesc, plus constrângerea de număr minim de zile între
+    activitățile împărțite (95%, consecutive dacă sunt în aceeași zi). Sala cerută devine
+    ConstraintActivityPreferredRoom de 100%.
+  - Adăugarea se poate anula din meniul Istoric.
+
+Disponibilitate
+  - Toți profesorii sau toate clasele într-un singur tabel; orele indisponibile se
+    marchează prin tragere cu mouse-ul.
+  - Rezultatul se scrie în constrângerile obișnuite "not available times".
+
+Limite
+  - Câte un rând pentru fiecare profesor sau clasă, câte o coloană pentru fiecare limită;
+    primul rând se aplică la toți.
+  - Profesori: ConstraintTeacherMaxDaysPerWeek, MaxGapsPerWeek, MaxHoursDaily,
+    MinHoursDaily, MaxGapsPerDay, MaxHoursContinuously, MinDaysPerWeek.
+  - Clase: ConstraintStudentsSetMaxGapsPerWeek, EarlyMaxBeginningsAtSecondHour,
+    MaxHoursDaily, MinHoursDaily, MaxHoursContinuously.
+  - Materii: numai în primele ore ale zilei, prin ConstraintActivitiesPreferredTimeSlots.
+  - Toate sunt de 100%, în afară de cele ale materiilor, de 95%.
+
+
+7. FEREASTRA DE GENERARE ȘI CĂUTĂRILE PARALELE
+
+7.1. Progresul (generationprogress)
+Vederea simplă arată câte activități sunt plasate, cel mai bun rezultat, timpul, un grafic
+și activitățile care nu au putut fi plasate cel mai des. Conținutul obișnuit al ferestrei
+apare cu butonul "Detalii". La sfârșitul generării, fereastra se închide singură dacă
+detaliile nu sunt deschise.
+
+7.2. Interfața nu mai încetinește căutarea
+În varianta oficială, după fiecare activitate plasată, căutarea așteaptă la
+semaphorePlacedActivity până când interfața a tratat semnalul. Aici semaforul este
+eliberat în firul căutării, printr-o conexiune directă (Qt::DirectConnection). Valorile
+necesare interfeței sunt păstrate în variabile atomice, pe care un temporizator le citește.
+
+Interfața nu mai blochează gen.myMutex, pentru că acesta poate rămâne blocat de căutare
+cât timp generarea este în pauză.
+
+7.3. Căutările paralele (parallelgeneration)
+Durata unei generări depinde mult de sămânța aleatoare. De aceea se pornesc mai multe
+căutări ale aceluiași orar, fiecare în firul ei, cu obiectul Generate propriu și cu altă
+sămânță. Prima care termină câștigă, iar celelalte sunt oprite.
+
+  - Prima căutare este cea obișnuită, a obiectului gen, cu sămânța aleasă de utilizator;
+    nu este niciodată întreruptă pentru repornire.
+  - Celelalte repornesc dacă durează prea mult. Limitele urmează șirul Luby (1, 1, 2, 1,
+    1, 2, 4, ...), înmulțit cu max(60, numărul activităților / 20) secunde.
+    Referință: Luby, Sinclair, Zuckerman, "Optimal speedup of Las Vegas algorithms", 1993.
+  - Semințele celorlalte se obțin din sămânța lui gen, care nu este modificată.
+  - Dacă o altă căutare câștigă, în fișierul cu sămânța de la început se scrie sămânța ei,
+    ca rezultatul să poată fi reprodus cu o singură căutare.
+  - La oprire se păstrează cel mai bun orar incomplet dintre toate căutările.
+  - Utilizatorul alege numărul de căutări.
+
+Estimare, nu măsurătoare: din câte 16 durate obținute cu semințe diferite pe 12 fișiere
+din exemplele FET, calculate ca și cum fiecare căutare ar avea nucleul ei, durata medie
+(geometrică) ar fi 2,8 s cu o căutare, 1,9 s cu 2, 1,5 s cu 4 și 1,2 s cu 8.
+
+Încercate și abandonate: opțiunea -O3, optimizarea ghidată de profil (PGO), tcmalloc și
+mimalloc (cel mult 2% câștig, măsurat înainte de motorul din 7.4) și reporniri mai dese
+decât cele de mai sus (niciun câștig în calcul).
+
+7.4. Motorul rapid al lui pookey
+Sunt incluse toate patch-urile de viteză și de căutare din proiectul fet-rattle
+(https://github.com/pookey/fet-rattle, AGPL-3.0), adaptate la 7.14.2. Descrierea lor
+completă este acolo, în patches/fet-7.14.1/ și patches/fet-7.14.1-search/. Pe scurt:
+  - patch-urile de viteză fac aceleași calcule mai repede (biți în loc de bucle, numai
+    verificările pe care le are activitatea);
+  - patch-urile de căutare renunță devreme la pozițiile care nu mai pot fi alese și
+    preferă să mute activitățile care se plasează ușor din nou.
+Urmarea: pentru aceeași sămânță, orarul diferă de cel dat de FET oficial, dar respectă
+aceleași constrângeri. Nu am schimbat constantele lui: am încercat cinci variante
+(costul, viteza de învățare, numărul de apeluri), iar toate au fost mai lente.
+
+Măsurat pe un calculator cu 2 nuclee, o singură căutare, o sămânță, limită de 40 s:
+  fișier                       FET oficial     cu pookey
+  GYR                             > 40 s         22,1 s
+  Gymnasio                        > 40 s          5,7 s
+  2008-09-difficult               24,2 s          2,8 s
+  highschool-Ancona               > 40 s          3,6 s
+  Liceo-2010                      > 40 s          7,0 s
+  base2010-23                     > 40 s          3,5 s
+  lycee-Farabi                    > 40 s          5,0 s
+  FS-2008-2009-difficult          > 40 s         17,5 s
+  2007-2008_sem1-d                 3,2 s          1,3 s
+  Arabic_Saudi_1                  17,1 s         28,9 s
+  Industrial-high-school          > 40 s          2,9 s
+  Khoi-sang                       > 40 s          5,7 s
+Fișierele au fost alese dintre cele grele pe care motorul nou le rezolvase în mai puțin
+de 12 s, deci tabelul îi este favorabil. Duratele depind mult de sămânță.
+
+7.5. Numărul maxim de conflicte acceptate
+Lângă numărul de căutări se alege câte constrângeri sub 100% pot fi încălcate. Valoarea
+obișnuită este "oricâte", ca în FET oficial. Dacă un orar complet are mai multe, este
+corectat cu metoda din capitolul 10, cel puțin 15 s, apoi se caută altul. La oprire,
+utilizatorul primește cel mai bun orar complet găsit. Un orar corectat nu mai poate fi
+refăcut numai din sămânța aleatoare. fitness() folosește matrice statice, deci apelurile
+din firele de căutare sunt protejate de un mutex.
+
+
+8. VERIFICAREA DATELOR (datacheckform)
+
+Verificări simple, de numărare, care durează sub 5 ms pe exemplele încercate. Pot fi
+pornite oricând cu butonul Verifică.
+
+Imposibil:
+  - un profesor sau un set de elevi are mai multe ore decât ore disponibile;
+  - orele profesorului nu încap în numărul maxim de zile și de ore pe zi;
+  - profesorul are mai puține ore pe săptămână decât minimul cerut într-o zi;
+  - o activitate nu are nicio poziție în care toți profesorii și elevii ei sunt liberi;
+  - o sală cerută la 100% este necesară mai multe ore decât este disponibilă;
+  - activitățile împărțite nu pot fi distanțate cât cere o constrângere de 100%.
+
+Avertismente:
+  - profesori cu puțină libertate (cel puțin 90% din orele posibile);
+  - profesori fără activități, activități fără profesor sau fără elevi;
+  - nume aproape identice de profesori, materii sau clase;
+  - distanțarea imposibilă, dacă acea constrângere este sub 100%.
+
+În modul Mornings-Afternoons, verificările legate de zile sunt omise.
+
+
+9. REPARAREA ORARULUI (timetablerepair)
+
+Folosire: după generare se schimbă ceva (de exemplu, un profesor nu mai poate lunea), iar
+orarul trebuie refăcut păstrând cât mai mult din cel vechi. Completează și un orar din
+care s-au scos activități.
+
+Pașii:
+  1. Se ține minte ultimul orar: ziua, ora și sala fiecărei activități.
+  2. Se află activitățile afectate: cele noi, neplasate sau modificate, cele dintr-o oră
+     care nu mai este permisă și cele legate de o constrângere de timp de 100% care nu mai
+     este respectată.
+  3. Celelalte sunt fixate temporar cu ConstraintActivityPreferredStartingTime de 100% (iar
+     sălile cu ConstraintActivityPreferredRoom de 95%) și se rulează motorul 1 s.
+  4. Dacă nu reușește, se pornește de la orarul vechi, cu mutările din capitolul 10.
+     Constrângerile de 100% încălcate și activitățile care nu sunt la locul vechi au un cost.
+     Se fac cel mult două încercări, de câte 8 s sau mai mult.
+  5. Dacă nici așa nu reușește, motorul primește treptat mai multă libertate (activitățile
+     profesorilor afectați, ale elevilor lor și tot așa, până la toate), apoi cât mai multe
+     activități sunt aduse înapoi.
+  6. Constrângerile temporare sunt eliminate la sfârșit, indiferent de rezultat.
+
+Rezultate măsurate, după ce un profesor cu multe ore nu mai este disponibil în trei dintre
+ele (activități mutate și durată, în câteva încercări pentru fiecare școală):
+  școala                 activități    mutate de obicei     durata
+  Oradea                    410             6 - 10          10 - 11 s
+  Târgu Mureș               685            12 - 38          15 - 48 s
+  școala demonstrativă      219             6 - 8           10 - 11 s
+Când pasul 4 nu reușește, pot fi mutate mult mai multe: 150 din 410 și 264 din 685 au fost
+cele mai proaste rezultate. După ele a fost adăugată a doua încercare de la pasul 4.
+Completarea unui orar din care s-au scos 5 activități a durat 0,1 s, fără alte mutări.
+
+
+10. MAI PUȚINE CONFLICTE (conflictreducer, improveform)
+
+Pornește de la un orar complet și reduce suma ponderilor constrângerilor încălcate sub
+100%. Cele de 100% rămân respectate.
+
+Metoda: călire simulată cu lanțuri Kempe. O activitate trece în altă oră; cele care îi stau
+în cale (aceiași profesori, elevi sau săli) vin în ora ei veche și tot așa, până când nu mai
+este nicio suprapunere. Se schimbă uneori și numai sala. Activitățile din lanț au aceeași
+durată; sălile virtuale nu se schimbă.
+
+Constrângerile sunt verificate cu funcțiile fitness() din FET, dar numai cele legate de
+activitățile mutate, aflate cu isRelatedToActivity(), isRelatedToTeacher() și celelalte. La
+fiecare rezultat mai bun se verifică toate; dacă apare o diferență, de atunci se verifică
+mereu toate. Se încearcă între circa 20 000 și 110 000 de mutări pe secundă.
+
+La sfârșit, activitățile a căror mutare nu a ajutat sunt aduse înapoi, cât se poate.
+
+Rezultate după 5 s (numărul de conflicte), verificate apoi cu fet-cl oficial, care a acceptat
+toate orarele:
+  2007-2008_sem1-d           18 ->  7        highschool-Ancona          45 -> 41
+  School-10-Oradea           20 -> 16        Liceo-2010                 64 -> 55
+  lycee-Farabi               32 -> 22        base2010-23                18 -> 16
+  Arabic_Saudi_1             63 -> 45        2008-09-difficult         211 -> 208
+
+
+11. PĂSTRAREA ORARULUI (timetablekeeper)
+
+După fiecare generare sau mutare, locul activităților este scris într-un fișier JSON din
+folderul de date al utilizatorului (fet-kept-timetables), câte unul pentru fiecare fișier
+.fet. Fișierul .fet nu este modificat. La deschidere, activitățile care se potrivesc cu datele
+sunt puse la loc; celelalte apar ca neplasate. Funcționează numai cu fereastra principală nouă.
+
+
+12. EXCEL ȘI SUPLINIREA (timetableexcel, substitutionform)
+
+Excel: un fișier .xlsx cu foi pentru clase și profesori (toate la un loc și separat) și
+pentru săli. Este scris direct (XML într-o arhivă zip necomprimată), fără altă bibliotecă.
+
+Suplinirea: se aleg ziua și profesorii absenți. Pentru fiecare oră apar profesorii liberi,
+ordonați: predau materia, predau la clasă, au fereastră, au ore alături. Lista se poate copia
+sau salva în PDF. Orarul nu se schimbă.
+
+
+13. TIPĂRIREA ÎN PDF (timetableprint)
+
+Un dialog cu previzualizare. Previzualizarea și fișierul PDF folosesc aceeași funcție de
+desenare (QPainter, respectiv QPdfWriter).
+
+Opțiuni:
+  - ani, grupe, subgrupe, profesori sau săli;
+  - câte o pagină pentru fiecare, sau toate la un loc, pentru perete;
+  - A4 sau A3, culcat sau în picioare, cu sau fără culori;
+  - mărimea orarului pe pagină, între 30% și 100%.
+
+Tabelul are câte o căsuță pentru fiecare oră, și pentru cele libere, și chenar complet.
+Rândurile sunt împărțite egal între pagini. Orele de la începutul și de la sfârșitul zilei
+pe care nu le folosește nicio activitate nu se tipăresc.
+
+
+14. CE S-A TESTAT ȘI CE NU
+
+Testat automat, cu interfața reală pe un ecran virtual (Ubuntu 24.04, compilat cu Qt 6.4.2
+și g++ 13, rulat cu bibliotecile Qt 6.12.1 din pachetul oficial):
+  - sute de mutări, scoateri, plasări forțate și anulări alese la întâmplare, pe fișierele
+    Oradea, Târgu Mureș și DGS din exemplele FET;
+  - orare modificate manual au fost salvate și rulate din nou cu fet-cl oficial, 7.14.2,
+    care le-a acceptat ("Generation successful") pentru Oradea și Târgu Mureș;
+  - generarea cu 1, 2 și 3 căutări: pornire, pauză, continuare, oprire, finalizare, cu și
+    fără limită de conflicte;
+  - introducerea datelor, disponibilitatea, limitele, verificarea, repararea, îmbunătățirea,
+    păstrarea orarului, Excel (deschis cu LibreOffice și openpyxl), suplinirea și PDF;
+  - orarele îmbunătățite din 10 fișiere, acceptate de fet-cl oficial.
+
+Netestat:
+  - Windows și macOS;
+  - compilarea cu CMake (fișierele CMakeLists.txt sunt actualizate, dar am folosit numai
+    qmake);
+  - un calculator real cu multe nuclee și o imprimantă reală;
+  - modurile Mornings-Afternoons, Block planning și Terms, pentru funcțiile noi;
+  - folosirea îndelungată, de către utilizatori.
+
+
+15. LIMITĂRI ȘI PUNCTE DE VERIFICAT
+
+  - Activitățile suprapuse nu pot fi păstrate în orar, deci nu există o opțiune de tip
+    "ignoră conflictul".
+  - Orarul poate fi salvat numai dacă toate activitățile sunt plasate.
+  - Fișierele HTML scrise la generare nu sunt actualizate după mutări sau reparare.
+  - Căutările paralele se bazează pe faptul că obiectele Generate diferite pot rula
+    simultan, ca la generarea multiplă. Merită verificat de cine cunoaște motorul.
+  - TimetableGenerateForm::helperFinished() oprește căutarea lui gen când câștigă alta și
+    folosește semaphoreFinished. Cazul în care ambele termină aproape în același moment
+    merită recitit cu atenție.
+  - Repararea adaugă și elimină temporar constrângeri în gt.rules și recalculează datele
+    interne la fiecare treaptă.
+  - Memoria folosită crește cu fiecare căutare paralelă, fiindcă fiecare are obiectul ei
+    Generate.
+  - Textele noi sunt traduse numai în română; în celelalte limbi apar în engleză.
+  - fet_ro.ts a fost completat cu un script, nu cu lupdate, deci nu are numere de linie.
+
+
+16. CUM SE APLICĂ ȘI CUM SE COMPILEAZĂ
+
+Tot codul, linie cu linie, este în FET-7.14.2-modificari-cod.txt. Acesta este un patch
+obișnuit (diff -ruN), numai că are extensia .txt. În folderul sursei oficiale:
+
+  cd fet-7.14.2
+  patch -p1 < ../FET-7.14.2-modificari-cod.txt
+  qmake fet.pro
+  make
+
+Am verificat că patch-ul se aplică fără erori pe sursa oficială 7.14.2 și că rezultatul
+este identic cu sursa din care a fost făcut.
+
+
+17. CE SE POATE PRELUA SEPARAT
+
+Modificările nu trebuie acceptate toate. În ordinea independenței lor:
+
+  - Verificarea datelor: folosește doar gt.rules; trebuie numai un buton sau o acțiune.
+  - Introducerea rapidă: folosește doar gt.rules și acțiunea din meniu.
+  - Motorul lui pookey: patch-urile originale se pot lua din proiectul lui.
+  - Căutările paralele și progresul: ating numai fereastra de generare. Eliberarea
+    semaforului în firul căutării (7.2) poate fi preluată și singură.
+  - Orarul interactiv: are nevoie de manualmovecheck (capitolul 3).
+  - PDF: folosește rândurile și culorile din orarul interactiv.
+  - Mai puține conflicte: folosește manualmovecheck; poate fi preluat și singur.
+  - Repararea: folosește orarul interactiv, manualmovecheck și conflictreducer.
+  - Excel și păstrarea orarului: folosesc rândurile din orarul interactiv.
+  - Suplinirea: folosește doar orarul generat.
+  - Fereastra principală: le folosește pe toate cele de mai sus.
+
+
+18. ORIGINE ȘI LICENȚĂ
+
+Baza este FET 7.14.2, de Liviu Lalescu, Volker Dirr și colaboratori:
+https://lalescu.ro/liviu/fet/
+
+Modificările sunt derivate din FET și au aceeași licență, GNU AGPL versiunea 3 sau, la
+alegere, orice versiune ulterioară.
+
+Codul și acest text au fost scrise cu ajutorul unui asistent AI (Claude, de la Anthropic),
+la cererea unui utilizator FET. Codul nu a fost revizuit de un programator care cunoaște
+FET, deci trebuie citit cu atenție înainte de a fi preluat.
+
+Motorul de generare conține patch-urile lui pookey (https://github.com/pookey/fet-rattle),
+sub aceeași licență. Meritul pentru viteza motorului este al lui.
+
+Modul de lucru a fost inspirat de programe similare de orare (butoane mari, mutarea cu
+mouse-ul, lista suprapunerilor), dar nu s-au preluat cod, pictograme sau grafică din ele.
