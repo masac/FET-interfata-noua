@@ -12,6 +12,8 @@ Versiune modificată a programului liber de făcut orare **FET 7.14.2**, pentru 
 - generare mai rapidă și mai multe căutări în paralel
 - repararea și îmbunătățirea unui orar existent
 - PDF cu previzualizare, export Excel, suplinirea profesorilor
+  <img width="1919" height="1048" alt="image" src="https://github.com/user-attachments/assets/4744a681-00ab-45eb-a40c-1c4cfdfea9d2" />
+
 
 Lista completă: [FET-7.14.2-modificari.txt](FET-7.14.2-modificari.txt)
 
