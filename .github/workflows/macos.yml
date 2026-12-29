@@ -1,0 +1,90 @@
+name: Versiunea pentru macOS
+
+# Face fet.app din arhiva cu sursa aflata in Releases (sau in depozit) si o pune in aceeasi versiune (Release).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  GH_TOKEN: ${{ github.token }}
+  GH_REPO: ${{ github.repository }}
+  SURSA: fet-7.14.2-interfata-noua-sursa.tar.xz
+  PACHET: fet-7.14.2-interfata-noua-macos.dmg
+
+jobs:
+  macos:
+    runs-on: macos-15
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Gaseste sursa
+        run: |
+          set -eu
+          tag=$(gh release list --limit 1 --json tagName --jq '.[0].tagName // ""')
+          echo "TAG=$tag" >> "$GITHUB_ENV"
+          if [ -n "$tag" ] && gh release download "$tag" --pattern "$SURSA" --clobber; then
+            echo "Sursa este din versiunea $tag"
+          elif [ -f "$SURSA" ]; then
+            echo "Sursa este din depozit"
+          else
+            echo "::error::Nu am gasit $SURSA in ultima versiune din Releases si nici in depozit."
+            exit 1
+          fi
+          mkdir lucru
+          tar -xJf "$SURSA" -C lucru --strip-components 1
+
+      - uses: jurplel/install-qt-action@v4
+        with:
+          version: '6.8.3'
+          cache: true
+
+      - name: Compileaza
+        run: |
+          set -eu
+          cd lucru/src
+          qmake src.pro QMAKE_APPLE_DEVICE_ARCHS="x86_64 arm64" QMAKE_MACOSX_DEPLOYMENT_TARGET=12.0
+          make -j"$(sysctl -n hw.ncpu)"
+          cd ..
+          test -d fet.app
+          mkdir -p fet.app/Contents/Resources/translations
+          for f in translations/*.ts; do
+            lrelease -silent "$f" -qm "fet.app/Contents/Resources/translations/$(basename "$f" .ts).qm"
+          done
+          macdeployqt fet.app
+          codesign --force --deep --sign - fet.app
+          codesign --verify --deep --strict fet.app
+          lipo -archs fet.app/Contents/MacOS/fet
+
+      - name: Proba de pornire
+        run: |
+          set -eu
+          cd lucru
+          ./fet.app/Contents/MacOS/fet > proba.txt 2>&1 &
+          p=$!
+          sleep 15
+          if kill -0 "$p"; then echo "Programul a pornit"; kill "$p"; else cat proba.txt; exit 1; fi
+
+      - name: Impacheteaza
+        run: |
+          set -eu
+          mkdir pachet
+          cp -R lucru/fet.app pachet/
+          ln -s /Applications pachet/Applications
+          mkdir -p pachet/Licente pachet/Exemple
+          cp lucru/COPYING lucru/AUTHORS lucru/README-MODIFICAT.md pachet/Licente/
+          cp -R lucru/licenses pachet/Licente/
+          if [ -f scoala-demonstrativa.fet ]; then cp scoala-demonstrativa.fet pachet/Exemple/; else cp -R lucru/examples/. pachet/Exemple/; fi
+          hdiutil create -volname "FET interfata noua" -srcfolder pachet -ov -format UDZO "$PACHET"
+          ls -la "$PACHET"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fet-macos
+          path: ${{ env.PACHET }}
+
+      - name: Pune pachetul in Releases
+        if: env.TAG != ''
+        run: gh release upload "$TAG" "$PACHET" --clobber
