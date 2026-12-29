@@ -16,7 +16,8 @@ Versiune modificată a programului liber de făcut orare **FET 7.14.2**, pentru 
 - mai puține ferestre la profesori
 - PDF cu previzualizare, export Excel, suplinirea profesorilor
 
-<img width="1919" height="1048" alt="Fereastra principală cu orarul" src="https://github.com/user-attachments/assets/4744a681-00ab-45eb-a40c-1c4cfdfea9d2" />
+<img width="1919" height="1050" alt="image" src="https://github.com/user-attachments/assets/9f59f73c-7038-44df-8b68-64fa84f14fab" />
+
 
 Lista completă: [FET-7.14.2-modificari.txt](FET-7.14.2-modificari.txt)
 
