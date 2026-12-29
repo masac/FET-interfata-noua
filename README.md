@@ -14,6 +14,8 @@ Versiune modificată a programului liber de făcut orare **FET 7.14.2**, pentru 
 - cea mai apropiată variantă, când nu se pot respecta toate condițiile
 - diagnosticul orarului, schimbări recomandate și mai multe variante comparate
 - mai puține ferestre la profesori
+- „De ce nu se poate?”: găsește condițiile care se contrazic
+- găsirea și corectarea orelor blocate care fac orarul imposibil
 - PDF cu previzualizare, export Excel, suplinirea profesorilor
 
 <img width="1919" height="1050" alt="image" src="https://github.com/user-attachments/assets/9f59f73c-7038-44df-8b68-64fa84f14fab" />

@@ -1,6 +1,6 @@
 diff -ruN a/src/engine/CMakeLists.txt b/src/engine/CMakeLists.txt
---- a/src/engine/CMakeLists.txt	2026-12-29 10:21:56.625086795 +0200
-+++ b/src/engine/CMakeLists.txt	2026-12-29 10:21:57.305528952 +0200
+--- a/src/engine/CMakeLists.txt	2026-12-29 14:01:18.384993947 +0200
++++ b/src/engine/CMakeLists.txt	2026-12-29 14:01:19.065634207 +0200
 @@ -8,7 +8,9 @@
      building.cpp building.h
      generate.cpp generate.h
@@ -12,8 +12,8 @@ diff -ruN a/src/engine/CMakeLists.txt b/src/engine/CMakeLists.txt
      messageboxes.h
      room.cpp room.h
 diff -ruN a/src/engine/generate.cpp b/src/engine/generate.cpp
---- a/src/engine/generate.cpp	2026-12-29 10:21:56.628468259 +0200
-+++ b/src/engine/generate.cpp	2026-12-29 10:21:57.303532449 +0200
+--- a/src/engine/generate.cpp	2026-12-29 14:01:18.388154764 +0200
++++ b/src/engine/generate.cpp	2026-12-29 14:01:19.063906265 +0200
 @@ -1,5 +1,8 @@
  /*
 -File generate.cpp
@@ -4721,8 +4721,8 @@ diff -ruN a/src/engine/generate.cpp b/src/engine/generate.cpp
  		}
  	}
 diff -ruN a/src/engine/generate.h b/src/engine/generate.h
---- a/src/engine/generate.h	2026-12-29 10:21:56.625379279 +0200
-+++ b/src/engine/generate.h	2026-12-29 10:21:57.305107924 +0200
+--- a/src/engine/generate.h	2026-12-29 14:01:18.385257777 +0200
++++ b/src/engine/generate.h	2026-12-29 14:01:19.065306353 +0200
 @@ -121,6 +121,10 @@
  	Matrix2D<int> permL;
  	Matrix2D<QList<int>> conflActivitiesL;
@@ -4836,7 +4836,7 @@ diff -ruN a/src/engine/generate.h b/src/engine/generate.h
  	
 diff -ruN a/src/engine/generate_bits.h b/src/engine/generate_bits.h
 --- a/src/engine/generate_bits.h	1970-01-01 02:00:00.000000000 +0200
-+++ b/src/engine/generate_bits.h	2026-12-29 10:21:57.303969242 +0200
++++ b/src/engine/generate_bits.h	2026-12-29 14:01:19.064329861 +0200
 @@ -0,0 +1,256 @@
 +/*
 +File generate_bits.h: part of the speed patches for FET, not of FET itself.
@@ -5096,7 +5096,7 @@ diff -ruN a/src/engine/generate_bits.h b/src/engine/generate_bits.h
 +#endif
 diff -ruN a/src/engine/generate_checks.h b/src/engine/generate_checks.h
 --- a/src/engine/generate_checks.h	1970-01-01 02:00:00.000000000 +0200
-+++ b/src/engine/generate_checks.h	2026-12-29 10:21:57.305539427 +0200
++++ b/src/engine/generate_checks.h	2026-12-29 14:01:19.065644468 +0200
 @@ -0,0 +1,427 @@
 +/*
 +File generate_checks.h: part of the speed patches for FET, not of FET itself.
@@ -5527,7 +5527,7 @@ diff -ruN a/src/engine/generate_checks.h b/src/engine/generate_checks.h
 +#endif
 diff -ruN a/src/engine/manualmovecheck.cpp b/src/engine/manualmovecheck.cpp
 --- a/src/engine/manualmovecheck.cpp	1970-01-01 02:00:00.000000000 +0200
-+++ b/src/engine/manualmovecheck.cpp	2026-12-29 10:21:57.305559188 +0200
++++ b/src/engine/manualmovecheck.cpp	2026-12-29 14:01:19.065657863 +0200
 @@ -0,0 +1,48 @@
 +/***************************************************************************
 +                          manualmovecheck.cpp  -  description
@@ -5579,7 +5579,7 @@ diff -ruN a/src/engine/manualmovecheck.cpp b/src/engine/manualmovecheck.cpp
 +}
 diff -ruN a/src/engine/manualmovecheck.h b/src/engine/manualmovecheck.h
 --- a/src/engine/manualmovecheck.h	1970-01-01 02:00:00.000000000 +0200
-+++ b/src/engine/manualmovecheck.h	2026-12-29 10:21:57.305568108 +0200
++++ b/src/engine/manualmovecheck.h	2026-12-29 14:01:19.065667477 +0200
 @@ -0,0 +1,42 @@
 +/***************************************************************************
 +                          manualmovecheck.h  -  description
@@ -5624,8 +5624,8 @@ diff -ruN a/src/engine/manualmovecheck.h b/src/engine/manualmovecheck.h
 +
 +#endif
 diff -ruN a/src/engine/spaceconstraint.cpp b/src/engine/spaceconstraint.cpp
---- a/src/engine/spaceconstraint.cpp	2026-12-29 10:21:56.625558293 +0200
-+++ b/src/engine/spaceconstraint.cpp	2026-12-29 10:21:57.305578650 +0200
+--- a/src/engine/spaceconstraint.cpp	2026-12-29 14:01:18.385541812 +0200
++++ b/src/engine/spaceconstraint.cpp	2026-12-29 14:01:19.065677141 +0200
 @@ -42,6 +42,10 @@
  
  #include "messageboxes.h"
@@ -5638,8 +5638,8 @@ diff -ruN a/src/engine/spaceconstraint.cpp b/src/engine/spaceconstraint.cpp
  
  extern Matrix3D<bool> buildingNotAvailableDayHour;
 diff -ruN a/src/engine/timeconstraint.cpp b/src/engine/timeconstraint.cpp
---- a/src/engine/timeconstraint.cpp	2026-12-29 10:21:56.630395626 +0200
-+++ b/src/engine/timeconstraint.cpp	2026-12-29 10:21:57.303984995 +0200
+--- a/src/engine/timeconstraint.cpp	2026-12-29 14:01:18.389628789 +0200
++++ b/src/engine/timeconstraint.cpp	2026-12-29 14:01:19.064344268 +0200
 @@ -44,6 +44,10 @@
  //2025-04-03: also for std::stable_sort
  #include <algorithm>
@@ -5652,8 +5652,8 @@ diff -ruN a/src/engine/timeconstraint.cpp b/src/engine/timeconstraint.cpp
  QDataStream& operator<<(QDataStream& stream, const ConstraintBasicCompulsoryTime& tc)
  {
 diff -ruN a/src/engine/timetable_defs.cpp b/src/engine/timetable_defs.cpp
---- a/src/engine/timetable_defs.cpp	2026-12-29 10:21:56.621338758 +0200
-+++ b/src/engine/timetable_defs.cpp	2026-12-29 10:21:57.305124512 +0200
+--- a/src/engine/timetable_defs.cpp	2026-12-29 14:01:18.382564234 +0200
++++ b/src/engine/timetable_defs.cpp	2026-12-29 14:01:19.065320527 +0200
 @@ -599,20 +599,24 @@
  	qint64 p, p1, p2;
  
@@ -5688,14 +5688,15 @@ diff -ruN a/src/engine/timetable_defs.cpp b/src/engine/timetable_defs.cpp
  	s20 = s21;
  	s21 = s22;
 diff -ruN a/src/interface/CMakeLists.txt b/src/interface/CMakeLists.txt
---- a/src/interface/CMakeLists.txt	2026-12-29 10:21:56.600104531 +0200
-+++ b/src/interface/CMakeLists.txt	2026-12-29 10:21:57.301478716 +0200
-@@ -199,7 +199,28 @@
+--- a/src/interface/CMakeLists.txt	2026-12-29 14:01:18.362657822 +0200
++++ b/src/interface/CMakeLists.txt	2026-12-29 14:01:19.062085073 +0200
+@@ -199,7 +199,29 @@
      teachersubjectsqualificationsform_template.ui
      termsform.cpp termsform.h
      termsform_template.ui
 +    conflictreducer.cpp conflictreducer.h
 +    closestform.cpp closestform.h
++    whyform.cpp whyform.h
 +    timetablequality.cpp timetablequality.h
 +    swapform.cpp swapform.h
 +    diagnosisform.cpp diagnosisform.h
@@ -5721,8 +5722,8 @@ diff -ruN a/src/interface/CMakeLists.txt b/src/interface/CMakeLists.txt
      timetablegeneratemultipleform_template.ui
 diff -ruN a/src/interface/closestform.cpp b/src/interface/closestform.cpp
 --- a/src/interface/closestform.cpp	1970-01-01 02:00:00.000000000 +0200
-+++ b/src/interface/closestform.cpp	2026-12-29 10:21:57.302163927 +0200
-@@ -0,0 +1,712 @@
++++ b/src/interface/closestform.cpp	2026-12-29 14:01:19.062725961 +0200
+@@ -0,0 +1,752 @@
 +/***************************************************************************
 +                          closestform.cpp  -  description
 +                             -------------------
@@ -5798,6 +5799,49 @@ diff -ruN a/src/interface/closestform.cpp b/src/interface/closestform.cpp
 +		case HOURS_IN_A_ROW: return new ConstraintTeacherMaxHoursContinuously(100.0, v, t);
 +		case LEAST_DAYS_PER_WEEK: return new ConstraintTeacherMinDaysPerWeek(100.0, v, t);
 +		default: return nullptr;
++	}
++}
++
++//If c is a limit of all the teachers
++bool TeacherLimit::fromAll(const TimeConstraint* c, Kind& kind, int& limit, bool& allowEmptyDays)
++{
++	const auto is=[&](Kind k, int v){
++		kind=k;
++		limit=v;
++		return true;
++	};
++	switch(c->type){
++		case CONSTRAINT_TEACHERS_MAX_GAPS_PER_WEEK: return is(GAPS_PER_WEEK, static_cast<const ConstraintTeachersMaxGapsPerWeek*>(c)->maxGaps);
++		case CONSTRAINT_TEACHERS_MAX_DAYS_PER_WEEK: return is(DAYS_PER_WEEK, static_cast<const ConstraintTeachersMaxDaysPerWeek*>(c)->maxDaysPerWeek);
++		case CONSTRAINT_TEACHERS_MAX_HOURS_DAILY: return is(HOURS_DAILY, static_cast<const ConstraintTeachersMaxHoursDaily*>(c)->maxHoursDaily);
++		case CONSTRAINT_TEACHERS_MIN_HOURS_DAILY:
++			allowEmptyDays=static_cast<const ConstraintTeachersMinHoursDaily*>(c)->allowEmptyDays;
++			return is(LEAST_HOURS_DAILY, static_cast<const ConstraintTeachersMinHoursDaily*>(c)->minHoursDaily);
++		case CONSTRAINT_TEACHERS_MAX_GAPS_PER_DAY: return is(GAPS_PER_DAY, static_cast<const ConstraintTeachersMaxGapsPerDay*>(c)->maxGaps);
++		case CONSTRAINT_TEACHERS_MAX_HOURS_CONTINUOUSLY: return is(HOURS_IN_A_ROW, static_cast<const ConstraintTeachersMaxHoursContinuously*>(c)->maxHoursContinuously);
++		case CONSTRAINT_TEACHERS_MIN_DAYS_PER_WEEK: return is(LEAST_DAYS_PER_WEEK, static_cast<const ConstraintTeachersMinDaysPerWeek*>(c)->minDaysPerWeek);
++		default: return false;
++	}
++}
++
++//If c is a limit of one teacher
++bool TeacherLimit::fromOne(const TimeConstraint* c, Kind& kind, QString& teacher, int& limit)
++{
++	const auto is=[&](Kind k, const QString& t, int v){
++		kind=k;
++		teacher=t;
++		limit=v;
++		return true;
++	};
++	switch(c->type){
++		case CONSTRAINT_TEACHER_MAX_GAPS_PER_WEEK: {const auto* x=static_cast<const ConstraintTeacherMaxGapsPerWeek*>(c); return is(GAPS_PER_WEEK, x->teacherName, x->maxGaps);}
++		case CONSTRAINT_TEACHER_MAX_DAYS_PER_WEEK: {const auto* x=static_cast<const ConstraintTeacherMaxDaysPerWeek*>(c); return is(DAYS_PER_WEEK, x->teacherName, x->maxDaysPerWeek);}
++		case CONSTRAINT_TEACHER_MAX_HOURS_DAILY: {const auto* x=static_cast<const ConstraintTeacherMaxHoursDaily*>(c); return is(HOURS_DAILY, x->teacherName, x->maxHoursDaily);}
++		case CONSTRAINT_TEACHER_MIN_HOURS_DAILY: {const auto* x=static_cast<const ConstraintTeacherMinHoursDaily*>(c); return is(LEAST_HOURS_DAILY, x->teacherName, x->minHoursDaily);}
++		case CONSTRAINT_TEACHER_MAX_GAPS_PER_DAY: {const auto* x=static_cast<const ConstraintTeacherMaxGapsPerDay*>(c); return is(GAPS_PER_DAY, x->teacherName, x->maxGaps);}
++		case CONSTRAINT_TEACHER_MAX_HOURS_CONTINUOUSLY: {const auto* x=static_cast<const ConstraintTeacherMaxHoursContinuously*>(c); return is(HOURS_IN_A_ROW, x->teacherName, x->maxHoursContinuously);}
++		case CONSTRAINT_TEACHER_MIN_DAYS_PER_WEEK: {const auto* x=static_cast<const ConstraintTeacherMinDaysPerWeek*>(c); return is(LEAST_DAYS_PER_WEEK, x->teacherName, x->minDaysPerWeek);}
++		default: return false;
 +	}
 +}
 +
@@ -5923,11 +5967,6 @@ diff -ruN a/src/interface/closestform.cpp b/src/interface/closestform.cpp
 +			l.teacher=teacher;
 +			l.limit=*numberOf(kind, c);
 +		};
-+		const auto all=[&](TeacherLimit::Kind kind, int limit){
-+			l.kind=kind;
-+			l.ofAll=true;
-+			l.limit=limit;
-+		};
 +		QString name;
 +		QSet<int> kept;
 +		if(c->type==CONSTRAINT_TEACHER_NOT_AVAILABLE_TIMES){
@@ -5957,22 +5996,8 @@ diff -ruN a/src/interface/closestform.cpp b/src/interface/closestform.cpp
 +			one(TeacherLimit::HOURS_IN_A_ROW, static_cast<ConstraintTeacherMaxHoursContinuously*>(c)->teacherName);
 +		else if(simple && c->type==CONSTRAINT_TEACHER_MIN_DAYS_PER_WEEK)
 +			one(TeacherLimit::LEAST_DAYS_PER_WEEK, static_cast<ConstraintTeacherMinDaysPerWeek*>(c)->teacherName);
-+		else if(simple && c->type==CONSTRAINT_TEACHERS_MAX_GAPS_PER_WEEK)
-+			all(TeacherLimit::GAPS_PER_WEEK, static_cast<ConstraintTeachersMaxGapsPerWeek*>(c)->maxGaps);
-+		else if(simple && c->type==CONSTRAINT_TEACHERS_MAX_DAYS_PER_WEEK)
-+			all(TeacherLimit::DAYS_PER_WEEK, static_cast<ConstraintTeachersMaxDaysPerWeek*>(c)->maxDaysPerWeek);
-+		else if(simple && c->type==CONSTRAINT_TEACHERS_MAX_HOURS_DAILY)
-+			all(TeacherLimit::HOURS_DAILY, static_cast<ConstraintTeachersMaxHoursDaily*>(c)->maxHoursDaily);
-+		else if(simple && c->type==CONSTRAINT_TEACHERS_MIN_HOURS_DAILY){
-+			all(TeacherLimit::LEAST_HOURS_DAILY, static_cast<ConstraintTeachersMinHoursDaily*>(c)->minHoursDaily);
-+			l.allowEmptyDays=static_cast<ConstraintTeachersMinHoursDaily*>(c)->allowEmptyDays;
-+		}
-+		else if(simple && c->type==CONSTRAINT_TEACHERS_MAX_GAPS_PER_DAY)
-+			all(TeacherLimit::GAPS_PER_DAY, static_cast<ConstraintTeachersMaxGapsPerDay*>(c)->maxGaps);
-+		else if(simple && c->type==CONSTRAINT_TEACHERS_MAX_HOURS_CONTINUOUSLY)
-+			all(TeacherLimit::HOURS_IN_A_ROW, static_cast<ConstraintTeachersMaxHoursContinuously*>(c)->maxHoursContinuously);
-+		else if(simple && c->type==CONSTRAINT_TEACHERS_MIN_DAYS_PER_WEEK)
-+			all(TeacherLimit::LEAST_DAYS_PER_WEEK, static_cast<ConstraintTeachersMinDaysPerWeek*>(c)->minDaysPerWeek);
++		else if(simple && TeacherLimit::fromAll(c, l.kind, l.limit, l.allowEmptyDays))
++			l.ofAll=true;
 +		else if(c->getXmlDescription(gt.rules).trimmed().startsWith(QString("<ConstraintTeacher")))
 +			l.kind=TeacherLimit::OTHER;
 +		else
@@ -6002,7 +6027,7 @@ diff -ruN a/src/interface/closestform.cpp b/src/interface/closestform.cpp
 +	return true;
 +}
 +
-+bool ClosestForm::generate(Solution& s, int seconds, const bool& stopping)
++bool ClosestForm::generate(Solution& s, int seconds, const bool& stopping, Outcome* outcome)
 +{
 +	class Search{
 +	public:
@@ -6012,6 +6037,7 @@ diff -ruN a/src/interface/closestform.cpp b/src/interface/closestform.cpp
 +	const int n=std::max(1, std::min(8, int(std::thread::hardware_concurrency())));
 +	std::vector<std::unique_ptr<Search>> searches;
 +	std::atomic<int> winner{-1}, nEnded{0};
++	std::atomic<bool> none{false}; //an activity without any possible place
 +	for(int i=0; i<n; i++){
 +		searches.push_back(std::unique_ptr<Search>(new Search()));
 +		Generate& g=searches.back()->generate;
@@ -6028,17 +6054,19 @@ diff -ruN a/src/interface/closestform.cpp b/src/interface/closestform.cpp
 +	generation_running=true;
 +	for(int i=0; i<n; i++){
 +		Search* x=searches[i].get();
-+		x->thread=std::thread([x, i, seconds, &winner, &nEnded]{
++		x->thread=std::thread([x, i, seconds, &winner, &nEnded, &none]{
 +			bool restarted=false, impossible=false, timeExceeded=false;
 +			x->generate.generate(seconds, restarted, impossible, timeExceeded, false, false);
 +			if(!restarted && !impossible && !timeExceeded && !x->generate.abortOptimization){
-+				int none=-1;
-+				winner.compare_exchange_strong(none, i);
++				int noWinner=-1;
++				winner.compare_exchange_strong(noWinner, i);
 +			}
++			if(impossible)
++				none=true;
 +			nEnded++;
 +		});
 +	}
-+	while(nEnded<n && winner<0 && !stopping){
++	while(nEnded<n && winner<0 && !stopping && !(outcome!=nullptr && none)){
 +		QEventLoop loop;
 +		QTimer::singleShot(20, &loop, &QEventLoop::quit);
 +		loop.exec();
@@ -6048,8 +6076,21 @@ diff -ruN a/src/interface/closestform.cpp b/src/interface/closestform.cpp
 +	for(const std::unique_ptr<Search>& x : searches)
 +		x->thread.join();
 +	generation_running=false;
-+	if(winner<0)
++	if(winner<0){
++		if(outcome!=nullptr){
++			outcome->impossible=none;
++			for(const std::unique_ptr<Search>& x : searches){
++				Generate& g=x->generate;
++				if(g.maxActivitiesPlaced<=outcome->placed)
++					continue;
++				outcome->placed=g.maxActivitiesPlaced;
++				outcome->difficult.clear();
++				for(int k=0; k<g.nDifficultActivities && k<gt.rules.nInternalActivities; k++)
++					outcome->difficult.append(gt.rules.internalActivitiesList[g.difficultActivities[k]].id);
++			}
++		}
 +		return false;
++	}
 +	s.copy(gt.rules, searches[winner]->generate.c);
 +	return true;
 +}
@@ -6437,8 +6478,8 @@ diff -ruN a/src/interface/closestform.cpp b/src/interface/closestform.cpp
 +}
 diff -ruN a/src/interface/closestform.h b/src/interface/closestform.h
 --- a/src/interface/closestform.h	1970-01-01 02:00:00.000000000 +0200
-+++ b/src/interface/closestform.h	2026-12-29 10:21:57.302180525 +0200
-@@ -0,0 +1,128 @@
++++ b/src/interface/closestform.h	2026-12-29 14:01:19.062740761 +0200
+@@ -0,0 +1,135 @@
 +/***************************************************************************
 +                          closestform.h  -  description
 +                             -------------------
@@ -6492,6 +6533,8 @@ diff -ruN a/src/interface/closestform.h b/src/interface/closestform.h
 +
 +	TimeConstraint* constraint() const {return own!=nullptr ? own.get() : origin;}
 +	QString key() const;
++	static bool fromAll(const TimeConstraint* c, Kind& kind, int& limit, bool& allowEmptyDays);
++	static bool fromOne(const TimeConstraint* c, Kind& kind, QString& teacher, int& limit);
 +	static TimeConstraint* make(Kind kind, const QString& teacher, int limit, bool allowEmptyDays);
 +};
 +
@@ -6511,7 +6554,12 @@ diff -ruN a/src/interface/closestform.h b/src/interface/closestform.h
 +	~ClosestForm();
 +
 +	//A timetable from more searches at the same time. The data must be prepared. False if there is none in this time, or if stopping becomes true
-+	static bool generate(Solution& s, int seconds, const bool& stopping);
++	struct Outcome{ //if there is none
++		bool impossible=false; //an activity has no place at all, no matter what else is moved
++		int placed=-1; //the most activities
++		QList<int> difficult; //the ids of those with which the search stopped; the last one had no place
++	};
++	static bool generate(Solution& s, int seconds, const bool& stopping, Outcome* outcome=nullptr);
 +
 +	static bool requested; //by a button from another dialog, to be opened after that one is closed
 +
@@ -6569,7 +6617,7 @@ diff -ruN a/src/interface/closestform.h b/src/interface/closestform.h
 +#endif
 diff -ruN a/src/interface/compareform.cpp b/src/interface/compareform.cpp
 --- a/src/interface/compareform.cpp	1970-01-01 02:00:00.000000000 +0200
-+++ b/src/interface/compareform.cpp	2026-12-29 10:21:57.295937173 +0200
++++ b/src/interface/compareform.cpp	2026-12-29 14:01:19.057343305 +0200
 @@ -0,0 +1,480 @@
 +/***************************************************************************
 +                          compareform.cpp  -  description
@@ -7053,7 +7101,7 @@ diff -ruN a/src/interface/compareform.cpp b/src/interface/compareform.cpp
 +}
 diff -ruN a/src/interface/compareform.h b/src/interface/compareform.h
 --- a/src/interface/compareform.h	1970-01-01 02:00:00.000000000 +0200
-+++ b/src/interface/compareform.h	2026-12-29 10:21:57.295949918 +0200
++++ b/src/interface/compareform.h	2026-12-29 14:01:19.057355048 +0200
 @@ -0,0 +1,95 @@
 +/***************************************************************************
 +                          compareform.h  -  description
@@ -7152,7 +7200,7 @@ diff -ruN a/src/interface/compareform.h b/src/interface/compareform.h
 +#endif
 diff -ruN a/src/interface/conflictreducer.cpp b/src/interface/conflictreducer.cpp
 --- a/src/interface/conflictreducer.cpp	1970-01-01 02:00:00.000000000 +0200
-+++ b/src/interface/conflictreducer.cpp	2026-12-29 10:21:57.298158030 +0200
++++ b/src/interface/conflictreducer.cpp	2026-12-29 14:01:19.059358721 +0200
 @@ -0,0 +1,477 @@
 +/***************************************************************************
 +                          conflictreducer.cpp  -  description
@@ -7633,7 +7681,7 @@ diff -ruN a/src/interface/conflictreducer.cpp b/src/interface/conflictreducer.cp
 +}
 diff -ruN a/src/interface/conflictreducer.h b/src/interface/conflictreducer.h
 --- a/src/interface/conflictreducer.h	1970-01-01 02:00:00.000000000 +0200
-+++ b/src/interface/conflictreducer.h	2026-12-29 10:21:57.301502144 +0200
++++ b/src/interface/conflictreducer.h	2026-12-29 14:01:19.062143780 +0200
 @@ -0,0 +1,118 @@
 +/***************************************************************************
 +                          conflictreducer.h  -  description
@@ -7755,8 +7803,8 @@ diff -ruN a/src/interface/conflictreducer.h b/src/interface/conflictreducer.h
 +#endif
 diff -ruN a/src/interface/datacheckform.cpp b/src/interface/datacheckform.cpp
 --- a/src/interface/datacheckform.cpp	1970-01-01 02:00:00.000000000 +0200
-+++ b/src/interface/datacheckform.cpp	2026-12-29 10:21:57.301512894 +0200
-@@ -0,0 +1,356 @@
++++ b/src/interface/datacheckform.cpp	2026-12-29 14:01:19.062158194 +0200
+@@ -0,0 +1,524 @@
 +/***************************************************************************
 +                          datacheckform.cpp  -  description
 +                             -------------------
@@ -7771,6 +7819,7 @@ diff -ruN a/src/interface/datacheckform.cpp b/src/interface/datacheckform.cpp
 +
 +#include "rowactions.h"
 +#include "closestform.h"
++#include "whyform.h"
 +#include "datacheckform.h"
 +
 +#include "timetable_defs.h"
@@ -7790,11 +7839,13 @@ diff -ruN a/src/interface/datacheckform.cpp b/src/interface/datacheckform.cpp
 +#include <QHash>
 +#include <QLabel>
 +#include <QListWidget>
++#include <QMessageBox>
 +#include <QPushButton>
 +#include <QSet>
 +#include <QVBoxLayout>
 +
 +#include <algorithm>
++#include <cstdlib>
 +
 +extern Timetable gt;
 +
@@ -8028,6 +8079,10 @@ diff -ruN a/src/interface/datacheckform.cpp b/src/interface/datacheckform.cpp
 +				}
 +			}
 +
++	const QList<LockedTooNear> near=lockedTooNear();
++	for(const LockedTooNear& p : near)
++		no(p.text);
++
 +	//names that might be the same
 +	const auto similar=[&](const QStringList& names, const QString& text){
 +		QHash<QString, QString> seen;
@@ -8053,6 +8108,146 @@ diff -ruN a/src/interface/datacheckform.cpp b/src/interface/datacheckform.cpp
 +	similar(l, tr("Two classes have almost the same name: %1 and %2"));
 +
 +	return impossible+warnings;
++}
++
++//Where the activity is locked, or false. Without the hour (-1), only the day is locked
++static bool lockedAt(int id, int& day, int& hour)
++{
++	const QSet<ConstraintActivityPreferredStartingTime*> cs=gt.rules.apstHash.value(id);
++	for(const ConstraintActivityPreferredStartingTime* c : cs)
++		if(c->active && c->weightPercentage>=100.0 && c->day>=0){
++			day=c->day;
++			hour=c->hour;
++			return true;
++		}
++	return false;
++}
++
++//Whether two activities locked here can never respect the constraint, even if its weight is below 100%
++static bool neverTogether(const ConstraintMinDaysBetweenActivities* c, int id1, int id2)
++{
++	int d1, h1, d2, h2;
++	if(!lockedAt(id1, d1, h1) || !lockedAt(id2, d2, h2))
++		return false;
++	if(std::abs(d1-d2)>=c->minDays)
++		return false;
++	if(c->weightPercentage>=100.0)
++		return true;
++	if(d1!=d2 || !c->consecutiveIfSameDay || h1<0 || h2<0)
++		return false;
++	return h1+gt.rules.activitiesPointerHash.value(id1)->duration!=h2 && h2+gt.rules.activitiesPointerHash.value(id2)->duration!=h1;
++}
++
++QList<DataCheck::LockedTooNear> DataCheck::lockedTooNear()
++{
++	QList<LockedTooNear> l;
++	if(gt.rules.mode==MORNINGS_AFTERNOONS || gt.rules.mode==BLOCK_PLANNING) //the days are counted in another way
++		return l;
++	for(TimeConstraint* tc : std::as_const(gt.rules.timeConstraintsList)){
++		if(!tc->active || tc->type!=CONSTRAINT_MIN_DAYS_BETWEEN_ACTIVITIES || tc->weightPercentage<=0.0)
++			continue;
++		ConstraintMinDaysBetweenActivities* c=static_cast<ConstraintMinDaysBetweenActivities*>(tc);
++		if(c->minDays<1)
++			continue;
++		QList<int> locked;
++		QHash<int, int> onDay;
++		for(int id : std::as_const(c->activitiesIds)){
++			const Activity* act=gt.rules.activitiesPointerHash.value(id, nullptr);
++			int d, h;
++			if(act!=nullptr && act->active && lockedAt(id, d, h)){
++				locked.append(id);
++				onDay[d]++;
++			}
++		}
++		QSet<int> days; //with a mistake
++		for(auto it=onDay.constBegin(); it!=onDay.constEnd(); it++)
++			if(it.value()>=3)
++				days.insert(it.key());
++		for(int i=0; i<locked.count(); i++)
++			for(int j=i+1; j<locked.count(); j++)
++				if(neverTogether(c, locked.at(i), locked.at(j)))
++					for(int id : {locked.at(i), locked.at(j)}){
++						int d=0, h=0;
++						lockedAt(id, d, h);
++						days.insert(d);
++					}
++		if(days.isEmpty())
++			continue;
++		QStringList places;
++		for(int d=0; d<gt.rules.nDaysPerWeek; d++)
++			if(days.contains(d))
++				places.append(QString("%1 (%2)").arg(gt.rules.daysOfTheWeek.at(d)).arg(onDay.value(d)));
++		const Activity* act=gt.rules.activitiesPointerHash.value(locked.at(0));
++		QStringList name={act->subjectName, act->teachersNames.join(QString("+")), act->studentsNames.join(QString("+"))};
++		name.removeAll(QString());
++		l.append(LockedTooNear{c, locked, tr("%1: locked too near each other, on %2. Asked days between them: at least %3. No timetable can be found.")
++		 .arg(name.join(QString(", ")), places.join(QString(", "))).arg(c->minDays)});
++	}
++	return l;
++}
++
++void DataCheck::correctLockedTooNear()
++{
++	const QList<LockedTooNear> l=lockedTooNear();
++	if(l.isEmpty())
++		return;
++	QStringList texts;
++	for(const LockedTooNear& p : l){
++		texts.append(p.text);
++		ConstraintMinDaysBetweenActivities* c=p.constraint;
++		//those that are not locked must still be apart from each other and from the days of the locked ones
++		QList<int> kept, keptDays, others;
++		for(int id : std::as_const(c->activitiesIds)){
++			if(!p.locked.contains(id)){
++				others.append(id);
++				continue;
++			}
++			int d=0, h=0;
++			lockedAt(id, d, h);
++			bool far=true;
++			for(int k : std::as_const(keptDays))
++				far=(far && std::abs(k-d)>=c->minDays);
++			if(far){
++				kept.append(id);
++				keptDays.append(d);
++			}
++		}
++		c->active=false;
++		const QList<int> ids=kept+others;
++		if(!others.isEmpty() && ids.count()>=2){
++			TimeConstraint* added=new ConstraintMinDaysBetweenActivities(c->weightPercentage, c->consecutiveIfSameDay, int(ids.count()), ids, c->minDays);
++			if(!gt.rules.addTimeConstraint(added))
++				delete added;
++		}
++	}
++	gt.rules.internalStructureComputed=false;
++	setRulesModifiedAndOtherThings(&gt.rules);
++	gt.rules.addUndoPoint(tr("Constraints min days between activities that contradict the locked activities were made inactive: %1").arg(texts.join(QString("; "))));
++}
++
++bool DataCheck::askToCorrect(QWidget* parent)
++{
++	const QList<LockedTooNear> l=lockedTooNear();
++	if(l.isEmpty())
++		return true;
++	QStringList texts;
++	for(int i=0; i<l.count() && i<8; i++)
++		texts.append(QString(QChar(0x2022))+QString(" ")+l.at(i).text);
++	if(l.count()>8)
++		texts.append(tr("and %1 more").arg(l.count()-8));
++	QMessageBox box(QMessageBox::Warning, tr("The data contradict each other"), tr("With these data no timetable can be found, no matter how long it is searched:")+QString("\n\n")+texts.join(QString("\n"))
++	 +QString("\n\n")+tr("The program can correct this: the activities remain locked, and the constraint is no longer asked for them. It can be undone from the History menu."), QMessageBox::NoButton, parent);
++	QPushButton* correct=box.addButton(tr("Correct and generate"), QMessageBox::AcceptRole);
++	correct->setObjectName("correctAndGenerate");
++	QPushButton* anyway=box.addButton(tr("Generate anyway"), QMessageBox::DestructiveRole);
++	box.addButton(tr("Cancel"), QMessageBox::RejectRole);
++	box.setDefaultButton(correct);
++	box.exec();
++	if(box.clickedButton()==correct){
++		correctLockedTooNear();
++		return true;
++	}
++	return box.clickedButton()==anyway;
 +}
 +
 +DataCheckForm::DataCheckForm(QWidget* parent): QDialog(parent)
@@ -8097,6 +8292,27 @@ diff -ruN a/src/interface/datacheckform.cpp b/src/interface/datacheckform.cpp
 +		});
 +		bottom->addWidget(closestPushButton);
 +	}
++	QPushButton* whyPushButton=new QPushButton(tr("Why is it not possible?"), this);
++	whyPushButton->setAutoDefault(false);
++	whyPushButton->setToolTip(tr("If no timetable is found: looks for the constraints that contradict each other. It takes a few minutes."));
++	connect(whyPushButton, &QPushButton::clicked, this, [this]{
++		WhyForm::requested=true;
++		close();
++	});
++	bottom->addWidget(whyPushButton);
++	const int nNear=int(DataCheck::lockedTooNear().count());
++	if(nNear>0){
++		QPushButton* correctPushButton=new QPushButton(tr("Correct the locked ones (%1)").arg(nNear), this);
++		correctPushButton->setObjectName("correctPushButton");
++		correctPushButton->setAutoDefault(false);
++		correctPushButton->setToolTip(tr("The activities remain locked; the constraint min days between activities is no longer asked for them"));
++		connect(correctPushButton, &QPushButton::clicked, this, [this]{
++			DataCheck::correctLockedTooNear();
++			corrected=true;
++			close();
++		});
++		bottom->insertWidget(0, correctPushButton);
++	}
 +	bottom->addStretch();
 +	bottom->addWidget(closePushButton);
 +	QVBoxLayout* layout=new QVBoxLayout(this);
@@ -8115,8 +8331,8 @@ diff -ruN a/src/interface/datacheckform.cpp b/src/interface/datacheckform.cpp
 +}
 diff -ruN a/src/interface/datacheckform.h b/src/interface/datacheckform.h
 --- a/src/interface/datacheckform.h	1970-01-01 02:00:00.000000000 +0200
-+++ b/src/interface/datacheckform.h	2026-12-29 10:21:57.301524718 +0200
-@@ -0,0 +1,44 @@
++++ b/src/interface/datacheckform.h	2026-12-29 14:01:19.062173639 +0200
+@@ -0,0 +1,61 @@
 +/***************************************************************************
 +                          datacheckform.h  -  description
 +                             -------------------
@@ -8137,6 +8353,8 @@ diff -ruN a/src/interface/datacheckform.h b/src/interface/datacheckform.h
 +#include <QList>
 +#include <QString>
 +
++class ConstraintMinDaysBetweenActivities;
++
 +/**
 +Looks for mistakes in the data which would make the timetable impossible or very hard to find. It only counts hours, so
 +it takes a moment, but it does not find all the possible causes.
@@ -8150,6 +8368,19 @@ diff -ruN a/src/interface/datacheckform.h b/src/interface/datacheckform.h
 +		QString text;
 +	};
 +	static QList<Problem> check();
++
++	//Activities that are locked nearer to each other than a constraint min days between them allows. Whatever the weight, FET never places
++	//more than two of them on the same day, so the search would stop after a few activities.
++	struct LockedTooNear{
++		ConstraintMinDaysBetweenActivities* constraint;
++		QList<int> locked; //all the ids that are locked
++		QString text;
++	};
++	static QList<LockedTooNear> lockedTooNear();
++	//The activities remain locked. The constraint is made inactive, and another one keeps apart those that are not locked
++	static void correctLockedTooNear();
++	//Before a generation: asks whether to correct them. False if the user does not want to generate
++	static bool askToCorrect(QWidget* parent);
 +};
 +
 +class DataCheckForm: public QDialog{
@@ -8158,12 +8389,14 @@ diff -ruN a/src/interface/datacheckform.h b/src/interface/datacheckform.h
 +public:
 +	explicit DataCheckForm(QWidget* parent);
 +	~DataCheckForm();
++
++	bool corrected=false; //the check should be shown again
 +};
 +
 +#endif
 diff -ruN a/src/interface/diagnosisform.cpp b/src/interface/diagnosisform.cpp
 --- a/src/interface/diagnosisform.cpp	1970-01-01 02:00:00.000000000 +0200
-+++ b/src/interface/diagnosisform.cpp	2026-12-29 10:21:57.302190534 +0200
++++ b/src/interface/diagnosisform.cpp	2026-12-29 14:01:19.062749666 +0200
 @@ -0,0 +1,175 @@
 +/***************************************************************************
 +                          diagnosisform.cpp  -  description
@@ -8342,7 +8575,7 @@ diff -ruN a/src/interface/diagnosisform.cpp b/src/interface/diagnosisform.cpp
 +}
 diff -ruN a/src/interface/diagnosisform.h b/src/interface/diagnosisform.h
 --- a/src/interface/diagnosisform.h	1970-01-01 02:00:00.000000000 +0200
-+++ b/src/interface/diagnosisform.h	2026-12-29 10:21:57.302199257 +0200
++++ b/src/interface/diagnosisform.h	2026-12-29 14:01:19.062758395 +0200
 @@ -0,0 +1,58 @@
 +/***************************************************************************
 +                          diagnosisform.h  -  description
@@ -8403,8 +8636,8 @@ diff -ruN a/src/interface/diagnosisform.h b/src/interface/diagnosisform.h
 +
 +#endif
 diff -ruN a/src/interface/fet.cpp b/src/interface/fet.cpp
---- a/src/interface/fet.cpp	2026-12-29 10:21:56.599876881 +0200
-+++ b/src/interface/fet.cpp	2026-12-29 10:21:57.298095436 +0200
+--- a/src/interface/fet.cpp	2026-12-29 14:01:18.362390455 +0200
++++ b/src/interface/fet.cpp	2026-12-29 14:01:19.059306660 +0200
 @@ -2026,7 +2026,11 @@
  	QFileInfo fi2(s1+QString("/translations"));
  	QString s2=fi2.absoluteFilePath();
@@ -8418,19 +8651,20 @@ diff -ruN a/src/interface/fet.cpp b/src/interface/fet.cpp
  
  	bool translation_loaded=false;
 diff -ruN a/src/interface/fetmainform.cpp b/src/interface/fetmainform.cpp
---- a/src/interface/fetmainform.cpp	2026-12-29 10:21:56.610805653 +0200
-+++ b/src/interface/fetmainform.cpp	2026-12-29 10:21:57.301535904 +0200
-@@ -45,6 +45,9 @@
+--- a/src/interface/fetmainform.cpp	2026-12-29 14:01:18.373269917 +0200
++++ b/src/interface/fetmainform.cpp	2026-12-29 14:01:19.062184707 +0200
+@@ -45,6 +45,10 @@
  #include "timetableviewstudentsdayshorizontalform.h"
  #include "timetableviewstudentsdaysverticalform.h"
  #include "timetableviewstudentstimehorizontalform.h"
 +#include "mainworkspace.h"
++#include "datacheckform.h"
 +#include "quickdataform.h"
 +#include "timetableinteractiveform.h"
  #include "timetableviewteachersdayshorizontalform.h"
  #include "timetableviewteachersdaysverticalform.h"
  #include "timetableviewteacherstimehorizontalform.h"
-@@ -1690,6 +1693,7 @@
+@@ -1690,6 +1694,7 @@
  
  	connect(groupActivitiesInInitialOrderAction, &QAction::triggered, this, &FetMainForm::groupActivitiesInInitialOrderAction_triggered);
  	
@@ -8438,7 +8672,7 @@ diff -ruN a/src/interface/fetmainform.cpp b/src/interface/fetmainform.cpp
  	connect(dataActivitiesAction, &QAction::triggered, this, &FetMainForm::dataActivitiesAction_triggered);
  	connect(dataSubactivitiesAction, &QAction::triggered, this, &FetMainForm::dataSubactivitiesAction_triggered);
  	connect(dataRoomsAction, &QAction::triggered, this, &FetMainForm::dataRoomsAction_triggered);
-@@ -1725,6 +1729,7 @@
+@@ -1725,6 +1730,7 @@
  	connect(timetableViewStudentsDaysHorizontalAction, &QAction::triggered, this, &FetMainForm::timetableViewStudentsDaysHorizontalAction_triggered);
  	connect(timetableViewStudentsDaysVerticalAction, &QAction::triggered, this, &FetMainForm::timetableViewStudentsDaysVerticalAction_triggered);
  	connect(timetableViewStudentsTimeHorizontalAction, &QAction::triggered, this, &FetMainForm::timetableViewStudentsTimeHorizontalAction_triggered);
@@ -8446,7 +8680,7 @@ diff -ruN a/src/interface/fetmainform.cpp b/src/interface/fetmainform.cpp
  	connect(timetableViewTeachersDaysHorizontalAction, &QAction::triggered, this, &FetMainForm::timetableViewTeachersDaysHorizontalAction_triggered);
  	connect(timetableViewTeachersDaysVerticalAction, &QAction::triggered, this, &FetMainForm::timetableViewTeachersDaysVerticalAction_triggered);
  	connect(timetableViewTeachersTimeHorizontalAction, &QAction::triggered, this, &FetMainForm::timetableViewTeachersTimeHorizontalAction_triggered);
-@@ -1878,6 +1883,8 @@
+@@ -1878,6 +1884,8 @@
  	connect(searchLineEdit, &QLineEdit::textChanged, this, &FetMainForm::updateSearchMenu);
  	connect(searchedMenuButton, &QToolButton::clicked, this, &FetMainForm::showSearchMenu);
  	connect(searchLineEdit, &QLineEdit::returnPressed, this, &FetMainForm::showSearchMenu);
@@ -8455,7 +8689,7 @@ diff -ruN a/src/interface/fetmainform.cpp b/src/interface/fetmainform.cpp
  }
  
  void FetMainForm::retranslateMode()
-@@ -6615,6 +6622,7 @@
+@@ -6615,6 +6623,7 @@
  	actionsList.append(timetableViewStudentsDaysHorizontalAction);
  	actionsList.append(timetableViewStudentsDaysVerticalAction);
  	actionsList.append(timetableViewStudentsTimeHorizontalAction);
@@ -8463,7 +8697,7 @@ diff -ruN a/src/interface/fetmainform.cpp b/src/interface/fetmainform.cpp
  	actionsList.append(timetableViewTeachersDaysHorizontalAction);
  	actionsList.append(timetableViewTeachersDaysVerticalAction);
  	actionsList.append(timetableViewTeachersTimeHorizontalAction);
-@@ -6968,6 +6976,8 @@
+@@ -6968,6 +6977,8 @@
  		LockUnlock::increaseCommunicationSpinBox();
  
  		statusBar()->showMessage(tr("New file generated"), STATUS_BAR_MILLISECONDS);
@@ -8472,7 +8706,7 @@ diff -ruN a/src/interface/fetmainform.cpp b/src/interface/fetmainform.cpp
  		oldDataAvailable=dataAvailable;
  		dataAvailable=true;
  		updateMode();
-@@ -7105,6 +7115,8 @@
+@@ -7105,6 +7116,8 @@
  				LockUnlock::increaseCommunicationSpinBox();
  
  				statusBar()->showMessage(tr("File opened"), STATUS_BAR_MILLISECONDS);
@@ -8481,7 +8715,7 @@ diff -ruN a/src/interface/fetmainform.cpp b/src/interface/fetmainform.cpp
  				oldDataAvailable=dataAvailable;
  				dataAvailable=true;
  				updateMode();
-@@ -8829,6 +8841,25 @@
+@@ -8829,6 +8842,25 @@
  	LongTextMessageBox::largeInformation(this, tr("FET - information about statistics"), s);
  }
  
@@ -8507,7 +8741,12 @@ diff -ruN a/src/interface/fetmainform.cpp b/src/interface/fetmainform.cpp
  void FetMainForm::dataActivitiesAction_triggered()
  {
  	if(!gt.rules.initialized){
-@@ -16302,6 +16333,8 @@
+@@ -16299,9 +16331,13 @@
+ 		QMessageBox::information(this, tr("FET information"), tr("Please input at least one active activity before generating."));
+ 		return;
+ 	}
++	if(!DataCheck::askToCorrect(this))
++		return;
  	TimetableGenerateForm form(this);
  	setParentAndOtherThings(&form, this);
  	form.exec();
@@ -8516,7 +8755,7 @@ diff -ruN a/src/interface/fetmainform.cpp b/src/interface/fetmainform.cpp
  	
  //	LockUnlock::increaseCommunicationSpinBox();
  }
-@@ -16424,6 +16457,36 @@
+@@ -16424,6 +16460,36 @@
  	form->resizeRowsAfterShow();
  }
  
@@ -8554,8 +8793,8 @@ diff -ruN a/src/interface/fetmainform.cpp b/src/interface/fetmainform.cpp
  {
  	if(!gt.rules.initialized){
 diff -ruN a/src/interface/fetmainform.h b/src/interface/fetmainform.h
---- a/src/interface/fetmainform.h	2026-12-29 10:21:56.593229849 +0200
-+++ b/src/interface/fetmainform.h	2026-12-29 10:21:57.300050167 +0200
+--- a/src/interface/fetmainform.h	2026-12-29 14:01:18.356652566 +0200
++++ b/src/interface/fetmainform.h	2026-12-29 14:01:19.060958193 +0200
 @@ -655,6 +655,7 @@
  	
  	void groupActivitiesInInitialOrderAction_triggered();
@@ -8573,8 +8812,8 @@ diff -ruN a/src/interface/fetmainform.h b/src/interface/fetmainform.h
  	void timetableViewTeachersDaysVerticalAction_triggered();
  	void timetableViewTeachersTimeHorizontalAction_triggered();
 diff -ruN a/src/interface/fetmainform_template.ui b/src/interface/fetmainform_template.ui
---- a/src/interface/fetmainform_template.ui	2026-12-29 10:21:56.603028648 +0200
-+++ b/src/interface/fetmainform_template.ui	2026-12-29 10:21:57.297093879 +0200
+--- a/src/interface/fetmainform_template.ui	2026-12-29 14:01:18.365159213 +0200
++++ b/src/interface/fetmainform_template.ui	2026-12-29 14:01:19.058344340 +0200
 @@ -1026,6 +1026,7 @@
      <addaction name="timetableGenerateAction"/>
      <addaction name="timetableGenerateMultipleAction"/>
@@ -8624,8 +8863,8 @@ diff -ruN a/src/interface/fetmainform_template.ui b/src/interface/fetmainform_te
      <string>Days horizontal</string>
 diff -ruN a/src/interface/generationprogress.cpp b/src/interface/generationprogress.cpp
 --- a/src/interface/generationprogress.cpp	1970-01-01 02:00:00.000000000 +0200
-+++ b/src/interface/generationprogress.cpp	2026-12-29 10:21:57.298668180 +0200
-@@ -0,0 +1,360 @@
++++ b/src/interface/generationprogress.cpp	2026-12-29 14:01:19.059708484 +0200
+@@ -0,0 +1,369 @@
 +/***************************************************************************
 +                          generationprogress.cpp  -  description
 +                             -------------------
@@ -8796,7 +9035,15 @@ diff -ruN a/src/interface/generationprogress.cpp b/src/interface/generationprogr
 +	closestPushButton->setAutoDefault(false);
 +	closestPushButton->setToolTip(tr("If no timetable is found: one with all the hours placed, in which a few limits of the teachers are not respected"));
 +	connect(closestPushButton, &QPushButton::clicked, this, &GenerationProgress::closestRequested);
-+	bottom->addWidget(closestPushButton);
++	QHBoxLayout* help=new QHBoxLayout(); //if no timetable is found
++	help->addWidget(closestPushButton);
++	QPushButton* whyPushButton=new QPushButton(tr("Why is it not possible?"), this);
++	whyPushButton->setObjectName("whyPushButton");
++	whyPushButton->setAutoDefault(false);
++	whyPushButton->setToolTip(tr("If no timetable is found: looks for the constraints that contradict each other"));
++	connect(whyPushButton, &QPushButton::clicked, this, &GenerationProgress::whyRequested);
++	help->addWidget(whyPushButton);
++	help->addStretch();
 +	bottom->addStretch();
 +	bottom->addWidget(detailsPushButton);
 +
@@ -8832,6 +9079,7 @@ diff -ruN a/src/interface/generationprogress.cpp b/src/interface/generationprogr
 +	layout->addWidget(hintLabel);
 +	layout->addWidget(hardLabel);
 +	layout->addWidget(hardList);
++	layout->addLayout(help);
 +	layout->addLayout(bottom);
 +
 +	connect(stopPushButton, &QPushButton::clicked, stopHighest, &QPushButton::click);
@@ -8988,8 +9236,8 @@ diff -ruN a/src/interface/generationprogress.cpp b/src/interface/generationprogr
 +}
 diff -ruN a/src/interface/generationprogress.h b/src/interface/generationprogress.h
 --- a/src/interface/generationprogress.h	1970-01-01 02:00:00.000000000 +0200
-+++ b/src/interface/generationprogress.h	2026-12-29 10:21:57.301868907 +0200
-@@ -0,0 +1,115 @@
++++ b/src/interface/generationprogress.h	2026-12-29 14:01:19.062464732 +0200
+@@ -0,0 +1,116 @@
 +/***************************************************************************
 +                          generationprogress.h  -  description
 +                             -------------------
@@ -9065,6 +9313,7 @@ diff -ruN a/src/interface/generationprogress.h b/src/interface/generationprogres
 +Q_SIGNALS:
 +	void stateNeeded(); //setState() should be called now
 +	void closestRequested();
++	void whyRequested();
 +
 +private Q_SLOTS:
 +	void showNow();
@@ -9107,8 +9356,8 @@ diff -ruN a/src/interface/generationprogress.h b/src/interface/generationprogres
 +#endif
 diff -ruN a/src/interface/improveform.cpp b/src/interface/improveform.cpp
 --- a/src/interface/improveform.cpp	1970-01-01 02:00:00.000000000 +0200
-+++ b/src/interface/improveform.cpp	2026-12-29 10:21:57.301879342 +0200
-@@ -0,0 +1,212 @@
++++ b/src/interface/improveform.cpp	2026-12-29 14:01:19.062474353 +0200
+@@ -0,0 +1,213 @@
 +/***************************************************************************
 +                          improveform.cpp  -  description
 +                             -------------------
@@ -9175,6 +9424,7 @@ diff -ruN a/src/interface/improveform.cpp b/src/interface/improveform.cpp
 +	progressBar->setRange(0, 1000);
 +	progressBar->setTextVisible(false);
 +	startPushButton=new QPushButton(tr("Improve"), this);
++	startPushButton->setMinimumWidth(startPushButton->sizeHint().width()+24);
 +	startPushButton->setDefault(true);
 +	closePushButton=new QPushButton(tr("Close"), this);
 +	closePushButton->setAutoDefault(false);
@@ -9323,7 +9573,7 @@ diff -ruN a/src/interface/improveform.cpp b/src/interface/improveform.cpp
 +}
 diff -ruN a/src/interface/improveform.h b/src/interface/improveform.h
 --- a/src/interface/improveform.h	1970-01-01 02:00:00.000000000 +0200
-+++ b/src/interface/improveform.h	2026-12-29 10:21:57.301894281 +0200
++++ b/src/interface/improveform.h	2026-12-29 14:01:19.062483901 +0200
 @@ -0,0 +1,51 @@
 +/***************************************************************************
 +                          improveform.h  -  description
@@ -9376,10 +9626,55 @@ diff -ruN a/src/interface/improveform.h b/src/interface/improveform.h
 +};
 +
 +#endif
+diff -ruN a/src/interface/longtextmessagebox.cpp b/src/interface/longtextmessagebox.cpp
+--- a/src/interface/longtextmessagebox.cpp	2026-12-29 14:01:18.357778615 +0200
++++ b/src/interface/longtextmessagebox.cpp	2026-12-29 14:01:19.058563059 +0200
+@@ -51,6 +51,8 @@
+ const int MEDIUM_MIN_HEIGHT=285;
+ const int MEDIUM_MAX_HEIGHT=650;
+ 
++bool LongTextMessageBox::quiet=false;
++
+ int LongTextMessageBox::confirmationWithDimensions
+  (QWidget* parent, const QString& title, const QString& text,
+  const QString& button0Text, const QString& button1Text, const QString& button2Text,
+@@ -58,7 +60,9 @@
+  bool isWarning, bool isError )
+ {
+ 	Q_UNUSED(isWarning);
+-	Q_UNUSED(isError);
++
++	if(quiet)
++		return isError ? escapeButton : defaultButton;
+ 
+ 	if(button0Text==QString() || button1Text==QString() || button2Text!=QString()){
+ 		QMessageBox::critical(parent, tr("FET critical"), tr("You have encountered a FET bug. The problem is in file"
+@@ -194,6 +198,9 @@
+ 	Q_UNUSED(isWarning);
+ 	Q_UNUSED(isError);
+ 
++	if(quiet)
++		return;
++
+ 	QDialog dialog(parent);
+ 	dialog.setWindowTitle(title);
+ 	
+diff -ruN a/src/interface/longtextmessagebox.h b/src/interface/longtextmessagebox.h
+--- a/src/interface/longtextmessagebox.h	2026-12-29 14:01:18.357827735 +0200
++++ b/src/interface/longtextmessagebox.h	2026-12-29 14:01:19.058572891 +0200
+@@ -31,6 +31,8 @@
+ 	Q_OBJECT
+ 	
+ public:
++	static bool quiet; //nothing is shown while the data are tried without some constraints; the default answer is given, or "skip rest" for errors
++
+ 	static int confirmation
+ 	 (QWidget* parent, const QString& title, const QString& text,
+ 	 const QString& button0Text, const QString& button1Text, const QString& button2Text,
 diff -ruN a/src/interface/mainworkspace.cpp b/src/interface/mainworkspace.cpp
 --- a/src/interface/mainworkspace.cpp	1970-01-01 02:00:00.000000000 +0200
-+++ b/src/interface/mainworkspace.cpp	2026-12-29 10:21:57.301906541 +0200
-@@ -0,0 +1,663 @@
++++ b/src/interface/mainworkspace.cpp	2026-12-29 14:01:19.062493284 +0200
+@@ -0,0 +1,704 @@
 +/***************************************************************************
 +                          mainworkspace.cpp  -  description
 +                             -------------------
@@ -9398,6 +9693,7 @@ diff -ruN a/src/interface/mainworkspace.cpp b/src/interface/mainworkspace.cpp
 +#include "datacheckform.h"
 +#include "improveform.h"
 +#include "closestform.h"
++#include "whyform.h"
 +#include "diagnosisform.h"
 +#include "variantsform.h"
 +#include "compareform.h"
@@ -9598,8 +9894,16 @@ diff -ruN a/src/interface/mainworkspace.cpp b/src/interface/mainworkspace.cpp
 +{
 +	if(!gt.rules.initialized || generation_running || generation_running_multi)
 +		return;
-+	DataCheckForm dialog(this);
-+	dialog.exec();
++	bool again=true;
++	bool corrected=false;
++	while(again){
++		DataCheckForm dialog(this);
++		dialog.exec();
++		again=dialog.corrected;
++		corrected=(corrected || again);
++	}
++	if(corrected)
++		form->updateBoard();
 +	closestIfRequested();
 +}
 +
@@ -9629,10 +9933,38 @@ diff -ruN a/src/interface/mainworkspace.cpp b/src/interface/mainworkspace.cpp
 +
 +void MainWorkspace::closestIfRequested()
 +{
++	if(WhyForm::requested){
++		WhyForm::requested=false;
++		ClosestForm::requested=false;
++		openWhy();
++		return;
++	}
 +	if(!ClosestForm::requested)
 +		return;
 +	ClosestForm::requested=false;
 +	openClosest(false);
++}
++
++void MainWorkspace::openWhy()
++{
++	if(!gt.rules.initialized || generation_running || generation_running_multi || gt.rules.activitiesList.isEmpty())
++		return;
++	if(gt.rules.mode==BLOCK_PLANNING){
++		form->showMessage(tr("This is not available in the Block planning mode."));
++		return;
++	}
++	bool generate=false;
++	{
++		WhyForm dialog(form);
++		QTimer::singleShot(0, &dialog, &WhyForm::search);
++		dialog.exec();
++		generate=dialog.generateNow;
++	}
++	if(generate){
++		form->updateBoard();
++		if(QAction* a=window->findChild<QAction*>("timetableGenerateAction"))
++			QTimer::singleShot(0, a, &QAction::trigger); //after the dialogs from which this was called
++	}
 +}
 +
 +void MainWorkspace::openClosest(bool nearLast)
@@ -9643,6 +9975,8 @@ diff -ruN a/src/interface/mainworkspace.cpp b/src/interface/mainworkspace.cpp
 +		form->showMessage(tr("This is not available in the Block planning mode."));
 +		return;
 +	}
++	if(!DataCheck::askToCorrect(this))
++		return;
 +	ClosestForm dialog(form, nearLast);
 +	QTimer::singleShot(0, &dialog, &ClosestForm::search);
 +	dialog.exec();
@@ -9689,6 +10023,8 @@ diff -ruN a/src/interface/mainworkspace.cpp b/src/interface/mainworkspace.cpp
 +		form->showMessage(tr("This is not available in the Block planning mode."));
 +		return;
 +	}
++	if(!DataCheck::askToCorrect(this))
++		return;
 +	VariantsForm dialog(form);
 +	dialog.exec();
 +}
@@ -10045,8 +10381,8 @@ diff -ruN a/src/interface/mainworkspace.cpp b/src/interface/mainworkspace.cpp
 +}
 diff -ruN a/src/interface/mainworkspace.h b/src/interface/mainworkspace.h
 --- a/src/interface/mainworkspace.h	1970-01-01 02:00:00.000000000 +0200
-+++ b/src/interface/mainworkspace.h	2026-12-29 10:21:57.301922387 +0200
-@@ -0,0 +1,90 @@
++++ b/src/interface/mainworkspace.h	2026-12-29 14:01:19.062507054 +0200
+@@ -0,0 +1,91 @@
 +/***************************************************************************
 +                          mainworkspace.h  -  description
 +                             -------------------
@@ -10132,6 +10468,7 @@ diff -ruN a/src/interface/mainworkspace.h b/src/interface/mainworkspace.h
 +	QPointer<DiagnosisForm> diagnosis;
 +	bool haveTimetable();
 +	void openClosest(bool nearLast);
++	void openWhy();
 +	void addButton(Icon icon, const QString& text, const QString& actionName);
 +	QIcon makeIcon(Icon icon) const;
 +};
@@ -10139,7 +10476,7 @@ diff -ruN a/src/interface/mainworkspace.h b/src/interface/mainworkspace.h
 +#endif
 diff -ruN a/src/interface/parallelgeneration.cpp b/src/interface/parallelgeneration.cpp
 --- a/src/interface/parallelgeneration.cpp	1970-01-01 02:00:00.000000000 +0200
-+++ b/src/interface/parallelgeneration.cpp	2026-12-29 10:21:57.301935481 +0200
++++ b/src/interface/parallelgeneration.cpp	2026-12-29 14:01:19.062519522 +0200
 @@ -0,0 +1,308 @@
 +/***************************************************************************
 +                          parallelgeneration.cpp  -  description
@@ -10451,7 +10788,7 @@ diff -ruN a/src/interface/parallelgeneration.cpp b/src/interface/parallelgenerat
 +}
 diff -ruN a/src/interface/parallelgeneration.h b/src/interface/parallelgeneration.h
 --- a/src/interface/parallelgeneration.h	1970-01-01 02:00:00.000000000 +0200
-+++ b/src/interface/parallelgeneration.h	2026-12-29 10:21:57.301946837 +0200
++++ b/src/interface/parallelgeneration.h	2026-12-29 14:01:19.062529763 +0200
 @@ -0,0 +1,123 @@
 +/***************************************************************************
 +                          parallelgeneration.h  -  description
@@ -10578,7 +10915,7 @@ diff -ruN a/src/interface/parallelgeneration.h b/src/interface/parallelgeneratio
 +#endif
 diff -ruN a/src/interface/quickdataform.cpp b/src/interface/quickdataform.cpp
 --- a/src/interface/quickdataform.cpp	1970-01-01 02:00:00.000000000 +0200
-+++ b/src/interface/quickdataform.cpp	2026-12-29 10:21:57.301958949 +0200
++++ b/src/interface/quickdataform.cpp	2026-12-29 14:01:19.062541054 +0200
 @@ -0,0 +1,1533 @@
 +/***************************************************************************
 +                          quickdataform.cpp  -  description
@@ -12115,7 +12452,7 @@ diff -ruN a/src/interface/quickdataform.cpp b/src/interface/quickdataform.cpp
 +}
 diff -ruN a/src/interface/quickdataform.h b/src/interface/quickdataform.h
 --- a/src/interface/quickdataform.h	1970-01-01 02:00:00.000000000 +0200
-+++ b/src/interface/quickdataform.h	2026-12-29 10:21:57.301982054 +0200
++++ b/src/interface/quickdataform.h	2026-12-29 14:01:19.062562482 +0200
 @@ -0,0 +1,165 @@
 +/***************************************************************************
 +                          quickdataform.h  -  description
@@ -12284,7 +12621,7 @@ diff -ruN a/src/interface/quickdataform.h b/src/interface/quickdataform.h
 +#endif
 diff -ruN a/src/interface/rowactions.cpp b/src/interface/rowactions.cpp
 --- a/src/interface/rowactions.cpp	1970-01-01 02:00:00.000000000 +0200
-+++ b/src/interface/rowactions.cpp	2026-12-29 10:21:57.295918172 +0200
++++ b/src/interface/rowactions.cpp	2026-12-29 14:01:19.057327575 +0200
 @@ -0,0 +1,187 @@
 +/***************************************************************************
 +                          rowactions.cpp  -  description
@@ -12475,7 +12812,7 @@ diff -ruN a/src/interface/rowactions.cpp b/src/interface/rowactions.cpp
 +}
 diff -ruN a/src/interface/rowactions.h b/src/interface/rowactions.h
 --- a/src/interface/rowactions.h	1970-01-01 02:00:00.000000000 +0200
-+++ b/src/interface/rowactions.h	2026-12-29 10:21:57.295927964 +0200
++++ b/src/interface/rowactions.h	2026-12-29 14:01:19.057336192 +0200
 @@ -0,0 +1,48 @@
 +/***************************************************************************
 +                          rowactions.h  -  description
@@ -12527,7 +12864,7 @@ diff -ruN a/src/interface/rowactions.h b/src/interface/rowactions.h
 +#endif
 diff -ruN a/src/interface/substitutionform.cpp b/src/interface/substitutionform.cpp
 --- a/src/interface/substitutionform.cpp	1970-01-01 02:00:00.000000000 +0200
-+++ b/src/interface/substitutionform.cpp	2026-12-29 10:21:57.301994794 +0200
++++ b/src/interface/substitutionform.cpp	2026-12-29 14:01:19.062575353 +0200
 @@ -0,0 +1,351 @@
 +/***************************************************************************
 +                          substitutionform.cpp  -  description
@@ -12882,7 +13219,7 @@ diff -ruN a/src/interface/substitutionform.cpp b/src/interface/substitutionform.
 +}
 diff -ruN a/src/interface/substitutionform.h b/src/interface/substitutionform.h
 --- a/src/interface/substitutionform.h	1970-01-01 02:00:00.000000000 +0200
-+++ b/src/interface/substitutionform.h	2026-12-29 10:21:57.302006437 +0200
++++ b/src/interface/substitutionform.h	2026-12-29 14:01:19.062587254 +0200
 @@ -0,0 +1,70 @@
 +/***************************************************************************
 +                          substitutionform.h  -  description
@@ -12956,7 +13293,7 @@ diff -ruN a/src/interface/substitutionform.h b/src/interface/substitutionform.h
 +#endif
 diff -ruN a/src/interface/swapform.cpp b/src/interface/swapform.cpp
 --- a/src/interface/swapform.cpp	1970-01-01 02:00:00.000000000 +0200
-+++ b/src/interface/swapform.cpp	2026-12-29 10:21:57.302206964 +0200
++++ b/src/interface/swapform.cpp	2026-12-29 14:01:19.062765098 +0200
 @@ -0,0 +1,307 @@
 +/***************************************************************************
 +                          swapform.cpp  -  description
@@ -13267,7 +13604,7 @@ diff -ruN a/src/interface/swapform.cpp b/src/interface/swapform.cpp
 +}
 diff -ruN a/src/interface/swapform.h b/src/interface/swapform.h
 --- a/src/interface/swapform.h	1970-01-01 02:00:00.000000000 +0200
-+++ b/src/interface/swapform.h	2026-12-29 10:21:57.302237633 +0200
++++ b/src/interface/swapform.h	2026-12-29 14:01:19.062793094 +0200
 @@ -0,0 +1,78 @@
 +/***************************************************************************
 +                          swapform.h  -  description
@@ -13349,7 +13686,7 @@ diff -ruN a/src/interface/swapform.h b/src/interface/swapform.h
 +#endif
 diff -ruN a/src/interface/teacherchangeform.cpp b/src/interface/teacherchangeform.cpp
 --- a/src/interface/teacherchangeform.cpp	1970-01-01 02:00:00.000000000 +0200
-+++ b/src/interface/teacherchangeform.cpp	2026-12-29 10:21:57.295959960 +0200
++++ b/src/interface/teacherchangeform.cpp	2026-12-29 14:01:19.057363073 +0200
 @@ -0,0 +1,200 @@
 +/***************************************************************************
 +                          teacherchangeform.cpp  -  description
@@ -13553,7 +13890,7 @@ diff -ruN a/src/interface/teacherchangeform.cpp b/src/interface/teacherchangefor
 +}
 diff -ruN a/src/interface/teacherchangeform.h b/src/interface/teacherchangeform.h
 --- a/src/interface/teacherchangeform.h	1970-01-01 02:00:00.000000000 +0200
-+++ b/src/interface/teacherchangeform.h	2026-12-29 10:21:57.301491969 +0200
++++ b/src/interface/teacherchangeform.h	2026-12-29 14:01:19.062095580 +0200
 @@ -0,0 +1,52 @@
 +/***************************************************************************
 +                          teacherchangeform.h  -  description
@@ -13609,7 +13946,7 @@ diff -ruN a/src/interface/teacherchangeform.h b/src/interface/teacherchangeform.
 +#endif
 diff -ruN a/src/interface/timetableexcel.cpp b/src/interface/timetableexcel.cpp
 --- a/src/interface/timetableexcel.cpp	1970-01-01 02:00:00.000000000 +0200
-+++ b/src/interface/timetableexcel.cpp	2026-12-29 10:21:57.302015507 +0200
++++ b/src/interface/timetableexcel.cpp	2026-12-29 14:01:19.062594586 +0200
 @@ -0,0 +1,324 @@
 +/***************************************************************************
 +                          timetableexcel.cpp  -  description
@@ -13937,7 +14274,7 @@ diff -ruN a/src/interface/timetableexcel.cpp b/src/interface/timetableexcel.cpp
 +}
 diff -ruN a/src/interface/timetableexcel.h b/src/interface/timetableexcel.h
 --- a/src/interface/timetableexcel.h	1970-01-01 02:00:00.000000000 +0200
-+++ b/src/interface/timetableexcel.h	2026-12-29 10:21:57.302027462 +0200
++++ b/src/interface/timetableexcel.h	2026-12-29 14:01:19.062605822 +0200
 @@ -0,0 +1,54 @@
 +/***************************************************************************
 +                          timetableexcel.h  -  description
@@ -13994,19 +14331,20 @@ diff -ruN a/src/interface/timetableexcel.h b/src/interface/timetableexcel.h
 +
 +#endif
 diff -ruN a/src/interface/timetablegenerateform.cpp b/src/interface/timetablegenerateform.cpp
---- a/src/interface/timetablegenerateform.cpp	2026-12-29 10:21:56.615472709 +0200
-+++ b/src/interface/timetablegenerateform.cpp	2026-12-29 10:21:57.302037297 +0200
-@@ -18,6 +18,9 @@
+--- a/src/interface/timetablegenerateform.cpp	2026-12-29 14:01:18.377005259 +0200
++++ b/src/interface/timetablegenerateform.cpp	2026-12-29 14:01:19.062614250 +0200
+@@ -18,6 +18,10 @@
  #include "generate_pre.h"
  
  #include "timetablegenerateform.h"
 +#include "generationprogress.h"
 +#include "parallelgeneration.h"
 +#include "closestform.h"
++#include "whyform.h"
  #include "timetable_defs.h"
  #include "timetable.h"
  #include "fet.h"
-@@ -101,15 +104,12 @@
+@@ -101,15 +105,12 @@
  	gen.generate(INF, impossible, timeExceeded, true); //true means threaded
  }*/
  
@@ -14024,7 +14362,7 @@ diff -ruN a/src/interface/timetablegenerateform.cpp b/src/interface/timetablegen
  }
  
  TimetableGenerateForm::TimetableGenerateForm(QWidget* parent): QDialog(parent)
-@@ -133,6 +133,9 @@
+@@ -133,6 +134,9 @@
  	connect(writeHighestStagePushButton, &QPushButton::clicked, this, &TimetableGenerateForm::writeHighestStage);
  	connect(stopHighestPushButton, &QPushButton::clicked, this, &TimetableGenerateForm::stopHighest);
  
@@ -14034,7 +14372,7 @@ diff -ruN a/src/interface/timetablegenerateform.cpp b/src/interface/timetablegen
  	centerWidgetOnScreenAndOtherThings(this);
  	restoreFETDialogGeometry(this);
  	
-@@ -155,8 +158,11 @@
+@@ -155,8 +159,12 @@
  	seeImpossiblePushButton->setDisabled(true);
  	seeInitialOrderPushButton->setDisabled(true);
  
@@ -14043,12 +14381,13 @@ diff -ruN a/src/interface/timetablegenerateform.cpp b/src/interface/timetablegen
 +	parallel=new ParallelGeneration(this);
 +	connect(parallel, &ParallelGeneration::helperFinished, this, &TimetableGenerateForm::helperFinished, Qt::QueuedConnection);
 +	connect(progress, &GenerationProgress::closestRequested, this, &TimetableGenerateForm::leaveForClosest);
++	connect(progress, &GenerationProgress::whyRequested, this, &TimetableGenerateForm::leaveForWhy);
 +	connect(progress, &GenerationProgress::stateNeeded, this, &TimetableGenerateForm::updateState);
 +	connect(parallel, &ParallelGeneration::mainFinished, this, &TimetableGenerateForm::mainFinished, Qt::QueuedConnection);
  	connect(&gen, &Generate::impossibleToSolve, this, &TimetableGenerateForm::impossibleToSolve);
  }
  
-@@ -255,6 +261,9 @@
+@@ -255,6 +263,9 @@
  	}
  	///////////
  
@@ -14058,7 +14397,7 @@ diff -ruN a/src/interface/timetablegenerateform.cpp b/src/interface/timetablegen
  	gen.c.makeUnallocated(gt.rules);
  	
  	CURRENT_OUTPUT_DIRECTORY=initialOutputDirectory;
-@@ -264,7 +273,8 @@
+@@ -264,7 +275,8 @@
  	//generateThread.start();
  	/*singleThread=std::thread(runSingle);
  	singleThread.detach();*/
@@ -14068,7 +14407,7 @@ diff -ruN a/src/interface/timetablegenerateform.cpp b/src/interface/timetablegen
  }
  
  void TimetableGenerateForm::stop()
-@@ -273,7 +283,12 @@
+@@ -273,7 +285,12 @@
  		return;
  	}
  
@@ -14081,7 +14420,7 @@ diff -ruN a/src/interface/timetablegenerateform.cpp b/src/interface/timetablegen
  
  	//gen.myMutex.lock();
  	gen.abortOptimization=true;
-@@ -473,7 +488,12 @@
+@@ -473,7 +490,12 @@
  		return;
  	}
  
@@ -14094,7 +14433,7 @@ diff -ruN a/src/interface/timetablegenerateform.cpp b/src/interface/timetablegen
  
  	//gen.myMutex.lock();
  	gen.abortOptimization=true;
-@@ -488,6 +508,7 @@
+@@ -488,6 +510,7 @@
  
  	//gen.myMutex.lock();
  
@@ -14102,7 +14441,7 @@ diff -ruN a/src/interface/timetablegenerateform.cpp b/src/interface/timetablegen
  	Solution& c=gen.highestStageSolution;
  
  	//needed to find the conflicts strings
-@@ -651,6 +672,8 @@
+@@ -651,6 +674,8 @@
  	}
  
  	generation_running=false;
@@ -14111,7 +14450,7 @@ diff -ruN a/src/interface/timetablegenerateform.cpp b/src/interface/timetablegen
  
  	//gen.myMutex.lock();
  	gen.abortOptimization=true;
-@@ -848,6 +871,8 @@
+@@ -848,6 +873,8 @@
  	}
  
  	generation_running=false;
@@ -14120,7 +14459,7 @@ diff -ruN a/src/interface/timetablegenerateform.cpp b/src/interface/timetablegen
  
  	//QCoreApplication::sendPostedEvents();
  	//gen.semaphorePlacedActivity.release();
-@@ -984,25 +1009,103 @@
+@@ -984,25 +1011,115 @@
  	//generateThread.wait();
  	//if(singleThread.joinable())
  	//	singleThread.join();
@@ -14139,15 +14478,7 @@ diff -ruN a/src/interface/timetablegenerateform.cpp b/src/interface/timetablegen
 +//Stops without saving anything; the closest timetable is searched after this dialog is closed
 +void TimetableGenerateForm::leaveForClosest()
 +{
-+	if(generation_running){
-+		parallel->requestStop();
-+		gen.abortOptimization=true;
-+		gen.semaphorePlacedActivity.release();
-+		gen.semaphoreFinished.acquire();
-+		parallel->stop();
-+		generation_running=false;
-+		progress->finish();
-+	}
++	stopQuietly();
 +	ClosestForm::requested=true;
 +	close();
 +}
@@ -14157,17 +14488,37 @@ diff -ruN a/src/interface/timetablegenerateform.cpp b/src/interface/timetablegen
 -	int mact=gen.maxActivitiesPlaced;
 -	int seconds=gen.timeToHighestStage;
 -	gen.myMutex.unlock();
++void TimetableGenerateForm::leaveForWhy()
++{
++	stopQuietly();
++	WhyForm::requested=true;
++	close();
++}
++
++void TimetableGenerateForm::stopQuietly()
++{
++	if(generation_running){
++		parallel->requestStop();
++		gen.abortOptimization=true;
++		gen.semaphorePlacedActivity.release();
++		gen.semaphoreFinished.acquire();
++		parallel->stop();
++		generation_running=false;
++		progress->finish();
++	}
++}
++
 +void TimetableGenerateForm::mainFinished()
 +{
 +	if(!generation_running)
 +		return;
- 
++
 +	//not the seed from the beginning, if the first timetable was not accepted
 +	CURRENT_OUTPUT_DIRECTORY=initialOutputDirectory;
 +	TimetableExport::writeRandomSeed(this, parallel->startRngOfMain(), true); //true represents 'before' state
 +	generationFinished();
 +}
-+
+ 
 +//The user stops, but there are complete timetables, with more conflicts than accepted: the best of them is the result
 +bool TimetableGenerateForm::finishWithRejected()
 +{
@@ -14176,15 +14527,14 @@ diff -ruN a/src/interface/timetablegenerateform.cpp b/src/interface/timetablegen
 +
 +	parallel->requestStop();
 +	gen.abortOptimization=true;
- 	gen.semaphorePlacedActivity.release();
++	gen.semaphorePlacedActivity.release();
 +	gen.semaphoreFinished.acquire();
 +	parallel->stop();
 +
 +	CURRENT_OUTPUT_DIRECTORY=initialOutputDirectory;
 +	TimetableExport::writeRandomSeed(this, parallel->startRngOfRejected(), true); //true represents 'before' state
 +	parallel->takeRejectedInto(gen);
- 
--	//gen.cvForPlacedActivity.notify_one();
++
 +	gen.semaphoreFinished.release(); //generationFinished() acquires it
 +	generationFinished();
 +	return true;
@@ -14198,7 +14548,7 @@ diff -ruN a/src/interface/timetablegenerateform.cpp b/src/interface/timetablegen
 +
 +	parallel->requestStop();
 +	gen.abortOptimization=true;
-+	gen.semaphorePlacedActivity.release();
+ 	gen.semaphorePlacedActivity.release();
 +	gen.semaphoreFinished.acquire();
 +	parallel->stop();
 +
@@ -14214,7 +14564,8 @@ diff -ruN a/src/interface/timetablegenerateform.cpp b/src/interface/timetablegen
 +void TimetableGenerateForm::updateState(){
 +	if(!generation_running)
 +		return;
-+
+ 
+-	//gen.cvForPlacedActivity.notify_one();
 +	assert(gt.rules.initialized && gt.rules.internalStructureComputed);
 +
 +	//gen.myMutex must not be locked here: the search might keep it locked while it is paused
@@ -14237,7 +14588,7 @@ diff -ruN a/src/interface/timetablegenerateform.cpp b/src/interface/timetablegen
  
  	//write to the Qt interface
  	QString s;
-@@ -1094,6 +1197,8 @@
+@@ -1094,6 +1211,8 @@
  }
  
  void TimetableGenerateForm::write(){
@@ -14246,7 +14597,7 @@ diff -ruN a/src/interface/timetablegenerateform.cpp b/src/interface/timetablegen
  	if(gen.paused) //should not happen
  		assert(0);
  
-@@ -1174,6 +1279,8 @@
+@@ -1174,6 +1293,8 @@
  }
  
  void TimetableGenerateForm::writeHighestStage(){
@@ -14255,7 +14606,7 @@ diff -ruN a/src/interface/timetablegenerateform.cpp b/src/interface/timetablegen
  	if(gen.paused) //should not happen
  		assert(0);
  
-@@ -1336,6 +1443,8 @@
+@@ -1336,6 +1457,8 @@
  		pausePushButton->setText(tr("Continue", "Continue the generation (it was previously paused, and now it will continue from where it was paused). "
  		 "Please make a clear distinction between 'Continue the generation' and 'Restart the generation'."));
  		gen.paused=true;
@@ -14264,7 +14615,7 @@ diff -ruN a/src/interface/timetablegenerateform.cpp b/src/interface/timetablegen
  		
  		currentResultsTextEdit->setDisabled(true);
  		
-@@ -1351,6 +1460,8 @@
+@@ -1351,6 +1474,8 @@
  
  		pausePushButton->setText(tr("Pause", "Pause the generation"));
  		gen.paused=false;
@@ -14274,8 +14625,8 @@ diff -ruN a/src/interface/timetablegenerateform.cpp b/src/interface/timetablegen
  		writeResultsPushButton->setEnabled(true);
  		writeHighestStagePushButton->setEnabled(true);
 diff -ruN a/src/interface/timetablegenerateform.h b/src/interface/timetablegenerateform.h
---- a/src/interface/timetablegenerateform.h	2026-12-29 10:21:56.597677246 +0200
-+++ b/src/interface/timetablegenerateform.h	2026-12-29 10:21:57.300761345 +0200
+--- a/src/interface/timetablegenerateform.h	2026-12-29 14:01:18.360467497 +0200
++++ b/src/interface/timetablegenerateform.h	2026-12-29 14:01:19.061513932 +0200
 @@ -27,6 +27,11 @@
  //#include <QProcess>
  #include <QList>
@@ -14297,13 +14648,15 @@ diff -ruN a/src/interface/timetablegenerateform.h b/src/interface/timetablegener
  
  public:
  	TimetableGenerateForm(QWidget* parent);
-@@ -61,8 +68,15 @@
+@@ -61,8 +68,17 @@
  
  	//void generationLogging(int generation);
  
 +private:
 +	bool finishWithRejected();
 +	void leaveForClosest();
++	void leaveForWhy();
++	void stopQuietly();
 +
  private Q_SLOTS:
 -	void activityPlaced(int nThread, int na);
@@ -14316,7 +14669,7 @@ diff -ruN a/src/interface/timetablegenerateform.h b/src/interface/timetablegener
  
 diff -ruN a/src/interface/timetableinteractiveform.cpp b/src/interface/timetableinteractiveform.cpp
 --- a/src/interface/timetableinteractiveform.cpp	1970-01-01 02:00:00.000000000 +0200
-+++ b/src/interface/timetableinteractiveform.cpp	2026-12-29 10:21:57.297767388 +0200
++++ b/src/interface/timetableinteractiveform.cpp	2026-12-29 14:01:19.058985220 +0200
 @@ -0,0 +1,2909 @@
 +/***************************************************************************
 +                          timetableinteractiveform.cpp  -  description
@@ -17229,7 +17582,7 @@ diff -ruN a/src/interface/timetableinteractiveform.cpp b/src/interface/timetable
 +}
 diff -ruN a/src/interface/timetableinteractiveform.h b/src/interface/timetableinteractiveform.h
 --- a/src/interface/timetableinteractiveform.h	1970-01-01 02:00:00.000000000 +0200
-+++ b/src/interface/timetableinteractiveform.h	2026-12-29 10:21:57.302061903 +0200
++++ b/src/interface/timetableinteractiveform.h	2026-12-29 14:01:19.062635050 +0200
 @@ -0,0 +1,387 @@
 +/***************************************************************************
 +                          timetableinteractiveform.h  -  description
@@ -17620,7 +17973,7 @@ diff -ruN a/src/interface/timetableinteractiveform.h b/src/interface/timetablein
 +#endif
 diff -ruN a/src/interface/timetablekeeper.cpp b/src/interface/timetablekeeper.cpp
 --- a/src/interface/timetablekeeper.cpp	1970-01-01 02:00:00.000000000 +0200
-+++ b/src/interface/timetablekeeper.cpp	2026-12-29 10:21:57.302073781 +0200
++++ b/src/interface/timetablekeeper.cpp	2026-12-29 14:01:19.062645807 +0200
 @@ -0,0 +1,139 @@
 +/***************************************************************************
 +                          timetablekeeper.cpp  -  description
@@ -17763,7 +18116,7 @@ diff -ruN a/src/interface/timetablekeeper.cpp b/src/interface/timetablekeeper.cp
 +}
 diff -ruN a/src/interface/timetablekeeper.h b/src/interface/timetablekeeper.h
 --- a/src/interface/timetablekeeper.h	1970-01-01 02:00:00.000000000 +0200
-+++ b/src/interface/timetablekeeper.h	2026-12-29 10:21:57.302086032 +0200
++++ b/src/interface/timetablekeeper.h	2026-12-29 14:01:19.062654263 +0200
 @@ -0,0 +1,38 @@
 +/***************************************************************************
 +                          timetablekeeper.h  -  description
@@ -17805,7 +18158,7 @@ diff -ruN a/src/interface/timetablekeeper.h b/src/interface/timetablekeeper.h
 +#endif
 diff -ruN a/src/interface/timetableprint.cpp b/src/interface/timetableprint.cpp
 --- a/src/interface/timetableprint.cpp	1970-01-01 02:00:00.000000000 +0200
-+++ b/src/interface/timetableprint.cpp	2026-12-29 10:21:57.302095243 +0200
++++ b/src/interface/timetableprint.cpp	2026-12-29 14:01:19.062663008 +0200
 @@ -0,0 +1,557 @@
 +/***************************************************************************
 +                          timetableprint.cpp  -  description
@@ -18366,7 +18719,7 @@ diff -ruN a/src/interface/timetableprint.cpp b/src/interface/timetableprint.cpp
 +}
 diff -ruN a/src/interface/timetableprint.h b/src/interface/timetableprint.h
 --- a/src/interface/timetableprint.h	1970-01-01 02:00:00.000000000 +0200
-+++ b/src/interface/timetableprint.h	2026-12-29 10:21:57.302107031 +0200
++++ b/src/interface/timetableprint.h	2026-12-29 14:01:19.062675697 +0200
 @@ -0,0 +1,135 @@
 +/***************************************************************************
 +                          timetableprint.h  -  description
@@ -18505,7 +18858,7 @@ diff -ruN a/src/interface/timetableprint.h b/src/interface/timetableprint.h
 +#endif
 diff -ruN a/src/interface/timetablequality.cpp b/src/interface/timetablequality.cpp
 --- a/src/interface/timetablequality.cpp	1970-01-01 02:00:00.000000000 +0200
-+++ b/src/interface/timetablequality.cpp	2026-12-29 10:21:57.302246482 +0200
++++ b/src/interface/timetablequality.cpp	2026-12-29 14:01:19.062801233 +0200
 @@ -0,0 +1,237 @@
 +/***************************************************************************
 +                          timetablequality.cpp  -  description
@@ -18746,7 +19099,7 @@ diff -ruN a/src/interface/timetablequality.cpp b/src/interface/timetablequality.
 +}
 diff -ruN a/src/interface/timetablequality.h b/src/interface/timetablequality.h
 --- a/src/interface/timetablequality.h	1970-01-01 02:00:00.000000000 +0200
-+++ b/src/interface/timetablequality.h	2026-12-29 10:21:57.302256614 +0200
++++ b/src/interface/timetablequality.h	2026-12-29 14:01:19.062812087 +0200
 @@ -0,0 +1,80 @@
 +/***************************************************************************
 +                          timetablequality.h  -  description
@@ -18830,7 +19183,7 @@ diff -ruN a/src/interface/timetablequality.h b/src/interface/timetablequality.h
 +#endif
 diff -ruN a/src/interface/timetablerepair.cpp b/src/interface/timetablerepair.cpp
 --- a/src/interface/timetablerepair.cpp	1970-01-01 02:00:00.000000000 +0200
-+++ b/src/interface/timetablerepair.cpp	2026-12-29 10:21:57.302117129 +0200
++++ b/src/interface/timetablerepair.cpp	2026-12-29 14:01:19.062687379 +0200
 @@ -0,0 +1,645 @@
 +/***************************************************************************
 +                          timetablerepair.cpp  -  description
@@ -19479,7 +19832,7 @@ diff -ruN a/src/interface/timetablerepair.cpp b/src/interface/timetablerepair.cp
 +}
 diff -ruN a/src/interface/timetablerepair.h b/src/interface/timetablerepair.h
 --- a/src/interface/timetablerepair.h	1970-01-01 02:00:00.000000000 +0200
-+++ b/src/interface/timetablerepair.h	2026-12-29 10:21:57.302130109 +0200
++++ b/src/interface/timetablerepair.h	2026-12-29 14:01:19.062701321 +0200
 @@ -0,0 +1,48 @@
 +/***************************************************************************
 +                          timetablerepair.h  -  description
@@ -19530,8 +19883,8 @@ diff -ruN a/src/interface/timetablerepair.h b/src/interface/timetablerepair.h
 +
 +#endif
 diff -ruN a/src/interface/utilities.cpp b/src/interface/utilities.cpp
---- a/src/interface/utilities.cpp	2026-12-29 10:21:56.606481232 +0200
-+++ b/src/interface/utilities.cpp	2026-12-29 10:21:57.302141591 +0200
+--- a/src/interface/utilities.cpp	2026-12-29 14:01:18.368464479 +0200
++++ b/src/interface/utilities.cpp	2026-12-29 14:01:19.062709229 +0200
 @@ -34,6 +34,7 @@
  #include "timetableviewstudentsdayshorizontalform.h"
  #include "timetableviewstudentsdaysverticalform.h"
@@ -19569,7 +19922,7 @@ diff -ruN a/src/interface/utilities.cpp b/src/interface/utilities.cpp
  				vsdhf->newTimetableGenerated();
 diff -ruN a/src/interface/variantsform.cpp b/src/interface/variantsform.cpp
 --- a/src/interface/variantsform.cpp	1970-01-01 02:00:00.000000000 +0200
-+++ b/src/interface/variantsform.cpp	2026-12-29 10:21:57.302269501 +0200
++++ b/src/interface/variantsform.cpp	2026-12-29 14:01:19.062820389 +0200
 @@ -0,0 +1,315 @@
 +/***************************************************************************
 +                          variantsform.cpp  -  description
@@ -19888,7 +20241,7 @@ diff -ruN a/src/interface/variantsform.cpp b/src/interface/variantsform.cpp
 +}
 diff -ruN a/src/interface/variantsform.h b/src/interface/variantsform.h
 --- a/src/interface/variantsform.h	1970-01-01 02:00:00.000000000 +0200
-+++ b/src/interface/variantsform.h	2026-12-29 10:21:57.302279647 +0200
++++ b/src/interface/variantsform.h	2026-12-29 14:01:19.062833161 +0200
 @@ -0,0 +1,76 @@
 +/***************************************************************************
 +                          variantsform.h  -  description
@@ -19966,9 +20319,887 @@ diff -ruN a/src/interface/variantsform.h b/src/interface/variantsform.h
 +};
 +
 +#endif
+diff -ruN a/src/interface/whyform.cpp b/src/interface/whyform.cpp
+--- a/src/interface/whyform.cpp	1970-01-01 02:00:00.000000000 +0200
++++ b/src/interface/whyform.cpp	2026-12-29 14:01:19.062842361 +0200
+@@ -0,0 +1,747 @@
++/***************************************************************************
++                          whyform.cpp  -  description
++                             -------------------
++ Part of the contradicting constraints patch for FET, not of the official FET.
++ Derived from FET by Liviu Lalescu, Volker Dirr and contributors.
++
++ This program is free software: you can redistribute it and/or modify it
++ under the terms of the GNU Affero General Public License as published by
++ the Free Software Foundation, either version 3 of the License, or (at your
++ option) any later version.
++ ***************************************************************************/
++
++#include "whyform.h"
++#include "closestform.h"
++#include "datacheckform.h"
++#include "longtextmessagebox.h"
++#include "timetableinteractiveform.h"
++#include "timetablerepair.h"
++#include "utilities.h"
++
++#include "timetable_defs.h"
++#include "timetable.h"
++#include "rules.h"
++#include "generate.h"
++#include "solution.h"
++#include "timeconstraint.h"
++#include "spaceconstraint.h"
++
++#include <QCoreApplication>
++#include <QHBoxLayout>
++#include <QHash>
++#include <QHeaderView>
++#include <QLabel>
++#include <QProgressBar>
++#include <QPushButton>
++#include <QRegularExpression>
++#include <QSettings>
++#include <QSpinBox>
++#include <QTreeWidget>
++#include <QVBoxLayout>
++
++#include <algorithm>
++
++extern Timetable gt;
++extern const QString COMPANY;
++extern const QString PROGRAM;
++extern bool generation_running;
++extern bool students_schedule_ready;
++extern bool teachers_schedule_ready;
++extern bool rooms_buildings_schedule_ready;
++
++bool WhyForm::requested=false;
++
++WhyForm::WhyForm(TimetableInteractiveForm* _form): QDialog(_form), form(_form)
++{
++	setWindowTitle(tr("Why is it not possible?"));
++	QLabel* intro=new QLabel(tr("Looks for the constraints that contradict each other, by generating many times with only some of them. Nothing is changed in the data until you accept."), this);
++	intro->setWordWrap(true);
++	minutesSpinBox=new QSpinBox(this);
++	minutesSpinBox->setRange(1, 120);
++	minutesSpinBox->setSuffix(tr(" min"));
++	minutesSpinBox->setValue(QSettings(COMPANY, PROGRAM).value("WhyForm/minutes", 5).toInt());
++	searchPushButton=new QPushButton(tr("Search"), this);
++	searchPushButton->setMinimumWidth(130);
++	progressBar=new QProgressBar(this);
++	progressBar->setRange(0, 1000);
++	progressBar->setTextVisible(false);
++	stateLabel=new QLabel(this);
++	stateLabel->setWordWrap(true);
++	QFont big(font());
++	big.setBold(true);
++	big.setPointSizeF(big.pointSizeF()*1.2);
++	stateLabel->setFont(big);
++	tree=new QTreeWidget(this);
++	tree->setHeaderLabels({tr("These cannot be respected together"), tr("Give it up")});
++	tree->header()->setStretchLastSection(false);
++	tree->header()->setSectionResizeMode(0, QHeaderView::Stretch);
++	tree->header()->setSectionResizeMode(1, QHeaderView::ResizeToContents);
++	tree->setRootIsDecorated(false);
++	tree->setItemsExpandable(false);
++	tree->setSelectionMode(QAbstractItemView::NoSelection);
++	tree->setWordWrap(true);
++	hintLabel=new QLabel(this);
++	hintLabel->setWordWrap(true);
++	acceptPushButton=new QPushButton(tr("Give up those that are marked and generate"), this);
++	acceptPushButton->setEnabled(false);
++	closePushButton=new QPushButton(tr("Close"), this);
++	for(QPushButton* b : {searchPushButton, acceptPushButton, closePushButton})
++		b->setAutoDefault(false);
++	QHBoxLayout* top=new QHBoxLayout();
++	top->addWidget(new QLabel(tr("Search for at most:"), this));
++	top->addWidget(minutesSpinBox);
++	top->addStretch();
++	top->addWidget(searchPushButton);
++	QHBoxLayout* buttons=new QHBoxLayout();
++	buttons->addStretch();
++	buttons->addWidget(acceptPushButton);
++	buttons->addWidget(closePushButton);
++	QVBoxLayout* l=new QVBoxLayout(this);
++	l->addWidget(intro);
++	l->addLayout(top);
++	l->addWidget(progressBar);
++	l->addWidget(stateLabel);
++	l->addWidget(tree, 1);
++	l->addWidget(hintLabel);
++	l->addLayout(buttons);
++	resize(860, 600);
++	centerWidgetOnScreenAndOtherThings(this);
++	restoreFETDialogGeometry(this);
++	connect(searchPushButton, &QPushButton::clicked, this, [this]{
++		if(running)
++			stopping=true;
++		else
++			search();
++	});
++	connect(acceptPushButton, &QPushButton::clicked, this, &WhyForm::acceptChanges);
++	connect(closePushButton, &QPushButton::clicked, this, &WhyForm::reject);
++	connect(tree, &QTreeWidget::itemChanged, this, [this]{
++		if(running)
++			return;
++		bool any=false;
++		for(int i=0; i<tree->topLevelItemCount(); i++)
++			for(int k=0; k<tree->topLevelItem(i)->childCount(); k++)
++				any=(any || tree->topLevelItem(i)->child(k)->checkState(1)==Qt::Checked);
++		acceptPushButton->setEnabled(any);
++	});
++}
++
++WhyForm::~WhyForm()
++{
++	saveFETDialogGeometry(this);
++}
++
++void WhyForm::reject()
++{
++	if(running)
++		stopping=true;
++	else
++		QDialog::reject();
++}
++
++void WhyForm::state(const QString& s)
++{
++	stateLabel->setText(s);
++	QCoreApplication::processEvents();
++}
++
++bool WhyForm::outOfTime()
++{
++	const qint64 now=total.elapsed();
++	progressBar->setValue(int(std::min<qint64>(1000, 1000*now/allTime())));
++	return stopping || now>allTime() || (limitOfConflict>=0 && now>limitOfConflict);
++}
++
++qint64 WhyForm::allTime() const
++{
++	return 60000*qint64(minutesSpinBox->value());
++}
++
++WhyForm::Condition WhyForm::conditionOf(TimeConstraint* t, SpaceConstraint* s) const
++{
++	static const QRegularExpression activityId("<[A-Za-z_]*Activity_Id>(\\d+)<");
++	static const QRegularExpression ownerName("<(Teacher|Teacher_Name|Students|Room)>([^<]*)<");
++	Condition c;
++	c.time=t;
++	c.space=s;
++	c.type=(t!=nullptr ? t->type : s->type);
++	const QString xml=(t!=nullptr ? t->getXmlDescription(gt.rules) : s->getXmlDescription(gt.rules));
++	const double weight=(t!=nullptr ? t->weightPercentage : s->weightPercentage);
++	QRegularExpressionMatchIterator it=activityId.globalMatch(xml);
++	while(it.hasNext())
++		c.activities.insert(it.next().captured(1).toInt());
++	const QRegularExpressionMatch m=ownerName.match(xml);
++	if(m.hasMatch())
++		c.owner=m.captured(2).replace("&lt;", "<").replace("&gt;", ">").replace("&quot;", "\"").replace("&apos;", "'").replace("&amp;", "&");
++	if(!c.activities.isEmpty()){
++		int first=0;
++		for(int id : std::as_const(c.activities))
++			if(first==0 || id<first)
++				first=id;
++		if(const Activity* act=gt.rules.activitiesPointerHash.value(first, nullptr))
++			c.owner=(!act->teachersNames.isEmpty() ? act->teachersNames.at(0) : !act->studentsNames.isEmpty() ? act->studentsNames.at(0) : c.owner);
++	}
++	if(t==nullptr)
++		c.rank=4;
++	else if(c.type==CONSTRAINT_BREAK_TIMES)
++		c.rank=9;
++	else if(c.type==CONSTRAINT_TEACHER_NOT_AVAILABLE_TIMES)
++		c.rank=7;
++	else if(c.type==CONSTRAINT_ACTIVITY_PREFERRED_STARTING_TIME)
++		c.rank=6;
++	else if(xml.contains("<ConstraintStudents"))
++		c.rank=8;
++	else if(xml.contains("<ConstraintTeacher"))
++		c.rank=3;
++	else if(c.type==CONSTRAINT_MIN_DAYS_BETWEEN_ACTIVITIES)
++		c.rank=2;
++	else
++		c.rank=5;
++	if(weight<100.0)
++		c.rank-=20;
++	return c;
++}
++
++QString WhyForm::textOf(const Condition& c) const
++{
++	const auto nameOf=[](int id){
++		const Activity* act=gt.rules.activitiesPointerHash.value(id, nullptr);
++		if(act==nullptr)
++			return QString::number(id);
++		QStringList l={act->subjectName, act->teachersNames.join(QString("+")), act->studentsNames.join(QString("+"))};
++		l.removeAll(QString());
++		return l.join(QString(", "));
++	};
++	const double weight=(c.time!=nullptr ? c.time->weightPercentage : c.space->weightPercentage);
++	const QString percent=(weight<100.0 ? QString(" (%1%)").arg(weight) : QString());
++	if(c.time!=nullptr){
++		TeacherLimit::Kind kind=TeacherLimit::OTHER;
++		QString who;
++		int limit=0;
++		bool allow=false;
++		bool known=TeacherLimit::fromOne(c.time, kind, who, limit);
++		if(!known && TeacherLimit::fromAll(c.time, kind, limit, allow)){
++			known=true;
++			who=tr("All the teachers");
++		}
++		if(known){
++			QString s;
++			switch(kind){
++				case TeacherLimit::GAPS_PER_WEEK: s=tr("%1: at most %2 gaps per week"); break;
++				case TeacherLimit::GAPS_PER_DAY: s=tr("%1: at most %2 gaps per day"); break;
++				case TeacherLimit::DAYS_PER_WEEK: s=tr("%1: at most %2 days per week"); break;
++				case TeacherLimit::LEAST_DAYS_PER_WEEK: s=tr("%1: at least %2 days per week"); break;
++				case TeacherLimit::HOURS_DAILY: s=tr("%1: at most %2 hours per day"); break;
++				case TeacherLimit::LEAST_HOURS_DAILY: s=tr("%1: at least %2 hours per day"); break;
++				default: s=tr("%1: at most %2 hours in a row"); break;
++			}
++			return s.arg(who).arg(limit)+percent;
++		}
++		if(c.type==CONSTRAINT_ACTIVITY_PREFERRED_STARTING_TIME){
++			const ConstraintActivityPreferredStartingTime* x=static_cast<const ConstraintActivityPreferredStartingTime*>(c.time);
++			return tr("%1: locked on %2").arg(nameOf(x->activityId), (x->day>=0 && x->day<gt.rules.nDaysPerWeek ? gt.rules.daysOfTheWeek.at(x->day) : QString("?"))+QString(" ")
++			 +(x->hour>=0 && x->hour<gt.rules.nHoursPerDay ? gt.rules.hoursOfTheDay.at(x->hour) : QString()))+percent;
++		}
++		if(c.type==CONSTRAINT_MIN_DAYS_BETWEEN_ACTIVITIES){
++			const ConstraintMinDaysBetweenActivities* x=static_cast<const ConstraintMinDaysBetweenActivities*>(c.time);
++			return tr("%1: days between the %2 activities, at least %3").arg(nameOf(x->activitiesIds.value(0))).arg(x->activitiesIds.count()).arg(x->minDays)+percent;
++		}
++		if(c.type==CONSTRAINT_TEACHER_NOT_AVAILABLE_TIMES || c.type==CONSTRAINT_STUDENTS_SET_NOT_AVAILABLE_TIMES){
++			const int n=int(c.type==CONSTRAINT_TEACHER_NOT_AVAILABLE_TIMES ? static_cast<const ConstraintTeacherNotAvailableTimes*>(c.time)->days.count()
++			 : static_cast<const ConstraintStudentsSetNotAvailableTimes*>(c.time)->days.count());
++			return tr("%1: not available at %2 hours of the week").arg(c.owner).arg(n)+percent;
++		}
++	}
++	QString s=(c.time!=nullptr ? c.time->getDescription(gt.rules) : c.space->getDescription(gt.rules)).simplified();
++	if(s.length()>260)
++		s=s.left(260)+QString("...");
++	return s;
++}
++
++void WhyForm::collect()
++{
++	conditions.clear();
++	for(TimeConstraint* c : std::as_const(gt.rules.timeConstraintsList))
++		if(c->active && c->type!=CONSTRAINT_BASIC_COMPULSORY_TIME && c->weightPercentage>0.0)
++			conditions.append(conditionOf(c, nullptr));
++	for(SpaceConstraint* c : std::as_const(gt.rules.spaceConstraintsList))
++		if(c->active && c->type!=CONSTRAINT_BASIC_COMPULSORY_SPACE && c->weightPercentage>0.0)
++			conditions.append(conditionOf(nullptr, c));
++}
++
++void WhyForm::activate(const QList<int>& l)
++{
++	for(const Condition& c : std::as_const(conditions)){
++		if(c.time!=nullptr)
++			c.time->active=false;
++		else
++			c.space->active=false;
++	}
++	for(int i : l){
++		if(conditions.at(i).time!=nullptr)
++			conditions.at(i).time->active=true;
++		else
++			conditions.at(i).space->active=true;
++	}
++	gt.rules.internalStructureComputed=false;
++}
++
++WhyForm::Answer WhyForm::tryWith(const QList<int>& l, int factor)
++{
++	if(outOfTime())
++		return STOPPED;
++	activate(l);
++	nTries++;
++	//counting takes a moment, and what it finds is certain
++	const QList<DataCheck::Problem> problems=DataCheck::check();
++	for(const DataCheck::Problem& p : problems)
++		if(p.impossible){
++			counted=true;
++			return IMPOSSIBLE;
++		}
++	LongTextMessageBox::quiet=true;
++	const bool prepared=TimetableRepair::prepareData(this);
++	LongTextMessageBox::quiet=false;
++	QCoreApplication::processEvents();
++	counted=!prepared;
++	if(!prepared)
++		return IMPOSSIBLE;
++	if(onlyCounting)
++		return POSSIBLE;
++	Solution s;
++	ClosestForm::Outcome outcome;
++	if(ClosestForm::generate(s, seconds*factor, stopping, &outcome))
++		return POSSIBLE;
++	if(stopping)
++		return STOPPED;
++	if(!outcome.difficult.isEmpty()){
++		stuck=QSet<int>(outcome.difficult.constBegin(), outcome.difficult.constEnd());
++		lastStuck=outcome.difficult.constLast();
++	}
++	return outcome.impossible ? IMPOSSIBLE : NOT_FOUND;
++}
++
++QList<int> WhyForm::flat(const QList<QList<int>>& groups) const
++{
++	QList<int> l;
++	for(const QList<int>& g : groups)
++		l+=g;
++	return l;
++}
++
++//QuickXplain: the groups that are needed, together with those that are always there, for the contradiction
++QList<QList<int>> WhyForm::smallest(const QList<QList<int>>& always, const QList<QList<int>>& groups, bool changed)
++{
++	if(outOfTime())
++		return groups;
++	if(changed){
++		const Answer a=tryWith(flat(always));
++		if(a==STOPPED)
++			return groups;
++		if(a!=POSSIBLE)
++			return {};
++	}
++	if(groups.count()==1)
++		return groups;
++	const QList<QList<int>> first=groups.mid(0, groups.count()/2), second=groups.mid(groups.count()/2);
++	const QList<QList<int>> needed2=smallest(always+first, second, true);
++	const QList<QList<int>> needed1=smallest(always+needed2, first, !needed2.isEmpty());
++	return needed1+needed2;
++}
++
++QList<QList<int>> WhyForm::smallestOf(const QList<QList<int>>& groups)
++{
++	return groups.count()<=1 ? groups : smallest({}, groups, false);
++}
++
++//The constraints for all the teachers that remained are divided, to see for which teachers they are a problem
++void WhyForm::splitThoseForAll(QList<int>& l)
++{
++	if(gt.rules.mode!=OFFICIAL)
++		return;
++	QSet<QString> teachers;
++	for(const Activity* act : std::as_const(gt.rules.activitiesList))
++		if(act->active)
++			for(const QString& t : act->teachersNames)
++				teachers.insert(t);
++	const QList<int> old=l;
++	l.clear();
++	for(int i : old){
++		TeacherLimit::Kind kind=TeacherLimit::OTHER;
++		int limit=0;
++		bool allow=false;
++		TimeConstraint* c=conditions.at(i).time;
++		if(c==nullptr || conditions.at(i).origin!=nullptr || c->weightPercentage<100.0 || !TeacherLimit::fromAll(c, kind, limit, allow)){
++			l.append(i);
++			continue;
++		}
++		bool already=false; //for the contradiction before
++		for(int k=0; k<conditions.count(); k++)
++			if(conditions.at(k).origin==c){
++				l.append(k);
++				already=true;
++			}
++		if(already)
++			continue;
++		for(const Teacher* t : std::as_const(gt.rules.teachersList)){
++			if(!teachers.contains(t->name))
++				continue;
++			TimeConstraint* part=TeacherLimit::make(kind, t->name, limit, allow);
++			if(!gt.rules.addTimeConstraint(part)){ //there is the same one already
++				delete part;
++				continue;
++			}
++			Condition x=conditionOf(part, nullptr);
++			x.origin=c;
++			x.teacher=t->name;
++			x.owner=t->name;
++			conditions.append(x);
++			part->active=false;
++			l.append(int(conditions.count())-1);
++		}
++	}
++}
++
++//Whether there is a contradiction among these, which is then added to the list
++bool WhyForm::findConflict(const QList<int>& all)
++{
++	//those of the activities with which the search stopped are first, so that most of the others are left out at once
++	QSet<QString> near, nearest;
++	for(int id : std::as_const(stuck)){
++		const Activity* act=gt.rules.activitiesPointerHash.value(id, nullptr);
++		if(act==nullptr)
++			continue;
++		for(const QStringList& names : {act->teachersNames, act->studentsNames})
++			for(const QString& n : names){
++				near.insert(n);
++				if(id==lastStuck)
++					nearest.insert(n);
++			}
++	}
++	const auto distance=[&](const Condition& c){
++		if(c.activities.contains(lastStuck) || nearest.contains(c.owner))
++			return 0;
++		return c.owner.isEmpty() ? 1 : near.contains(c.owner) ? 2 : 3;
++	};
++	QList<QList<int>> groups;
++	QHash<QString, int> where;
++	for(int i : all){
++		const Condition& c=conditions.at(i);
++		const QString key=QString("%1|%2|%3").arg(c.time!=nullptr ? 1 : 2).arg(c.type).arg(c.owner.isEmpty() ? QString("#%1").arg(i) : c.owner);
++		if(!where.contains(key)){
++			where.insert(key, int(groups.count()));
++			groups.append(QList<int>());
++		}
++		groups[where.value(key)].append(i);
++	}
++	std::stable_sort(groups.begin(), groups.end(), [&](const QList<int>& a, const QList<int>& b){
++		return distance(conditions.at(a.at(0)))<distance(conditions.at(b.at(0)));});
++
++	//the first few are maybe enough
++	QList<QList<int>> enough=groups;
++	for(int n=6; n<groups.count(); n*=3){
++		const Answer a=tryWith(flat(groups.mid(0, n)));
++		if(a==STOPPED)
++			return false;
++		if(a!=POSSIBLE){
++			enough=groups.mid(0, n);
++			break;
++		}
++	}
++	QList<int> l=flat(smallestOf(enough));
++	if(outOfTime())
++		return false;
++	splitThoseForAll(l);
++	QList<QList<int>> single;
++	for(int i : std::as_const(l))
++		single.append(QList<int>({i}));
++	l=flat(smallestOf(single));
++	if(outOfTime())
++		return false;
++
++	//was the time too short?
++	const Answer a=tryWith(l, 3);
++	if(a==STOPPED)
++		return false;
++	if(a==POSSIBLE){
++		seconds*=3;
++		return true;
++	}
++	Conflict conflict;
++	conflict.conditions=l;
++	conflict.certain=(a==IMPOSSIBLE);
++	conflict.spread=false;
++	int least=-1;
++	for(int i : std::as_const(l))
++		if(least<0 || conditions.at(i).rank<conditions.at(least).rank)
++			least=i;
++	if(least<0)
++		return false;
++	conflict.givenUp.append(least);
++	conflicts.append(conflict);
++	return true;
++}
++
++void WhyForm::addWhatIsPossible(QList<int>& kept, const QList<int>& more, QList<int>& givenUp)
++{
++	if(more.isEmpty() || outOfTime())
++		return;
++	const Answer a=tryWith(kept+more, 2);
++	if(a==STOPPED)
++		return;
++	if(a==POSSIBLE){
++		kept+=more;
++		return;
++	}
++	if(more.count()==1){
++		givenUp+=more;
++		state(tr("The mistake is spread over many constraints. To be given up until now: %1").arg(givenUp.count()));
++		return;
++	}
++	addWhatIsPossible(kept, more.mid(0, more.count()/2), givenUp);
++	addWhatIsPossible(kept, more.mid(more.count()/2), givenUp);
++}
++
++//Among these. False if the time was not enough
++bool WhyForm::findWhatToGiveUp(QList<int> l)
++{
++	splitThoseForAll(l);
++	std::stable_sort(l.begin(), l.end(), [this](int a, int b){return conditions.at(a).rank>conditions.at(b).rank;});
++	QList<int> kept, givenUp;
++	//those of the same importance together
++	for(int i=0; i<l.count(); ){
++		int k=i;
++		while(k<l.count() && conditions.at(l.at(k)).rank==conditions.at(l.at(i)).rank)
++			k++;
++		addWhatIsPossible(kept, l.mid(i, k-i), givenUp);
++		i=k;
++	}
++	if(givenUp.isEmpty())
++		return false;
++	const bool complete=!outOfTime();
++	Conflict conflict;
++	conflict.complete=complete;
++	conflict.conditions=givenUp;
++	conflict.givenUp=givenUp;
++	conflict.certain=false;
++	conflict.spread=true;
++	conflicts.append(conflict);
++	return complete;
++}
++
++void WhyForm::search()
++{
++	if(!gt.rules.initialized || generation_running || running)
++		return;
++	QSettings(COMPANY, PROGRAM).setValue("WhyForm/minutes", minutesSpinBox->value());
++	const QHash<int, TimetableInteractiveForm::Remembered> before=TimetableInteractiveForm::remembered;
++	const bool wasReady=(students_schedule_ready && teachers_schedule_ready && rooms_buildings_schedule_ready);
++	const bool wasModified=gt.rules.modified;
++	running=true;
++	stopping=false;
++	solved=false;
++	conflicts.clear();
++	tree->clear();
++	stuck.clear();
++	lastStuck=-1;
++	nTries=0;
++	seconds=2;
++	hintLabel->setText(QString());
++	acceptPushButton->setEnabled(false);
++	closePushButton->setEnabled(false);
++	minutesSpinBox->setEnabled(false);
++	searchPushButton->setText(tr("Stop"));
++	limitOfConflict=-1;
++	total.start();
++	collect();
++	const int nOwn=int(conditions.count()); //the parts of those for all the teachers are after them
++
++	QString result, hint;
++	state(tr("Placing the hours without any constraint..."));
++	QElapsedTimer t;
++	t.start();
++	Answer a=tryWith({}, 10);
++	if(a==STOPPED)
++		result=tr("Stopped.");
++	else if(a!=POSSIBLE){
++		result=tr("The hours do not fit even without any constraint.");
++		hint=tr("There are too many hours for a class or a teacher, or more activities at the same time than possible. Please use Check.");
++	}
++	else{
++		//a try must be longer than it takes when it is easy
++		seconds=std::max(2, int(3*t.elapsed()/1000)+1);
++		while(true){
++			state(conflicts.isEmpty() ? tr("Generating with all the constraints...") : tr("Contradictions found: %1. Are there others?").arg(conflicts.count()));
++			QSet<int> givenUp;
++			for(const Conflict& c : std::as_const(conflicts))
++				for(int i : c.givenUp)
++					givenUp.insert(i);
++			QList<int> l;
++			for(int i=0; i<conditions.count(); i++){
++				if(givenUp.contains(i))
++					continue;
++				//either the constraint for all the teachers, or its parts, if one of them is given up
++				bool divided=false;
++				const TimeConstraint* whole=(i<nOwn ? conditions.at(i).time : conditions.at(i).origin);
++				for(int k : std::as_const(givenUp))
++					divided=(divided || (whole!=nullptr && conditions.at(k).origin==whole));
++				if((i<nOwn)!=divided)
++					l.append(i);
++			}
++			a=tryWith(l, std::max(5, (conflicts.isEmpty() ? 30 : 10)/seconds)); //it might only be difficult
++			if(a==STOPPED){
++				result=(conflicts.isEmpty() ? tr("No contradiction was found in this time.") : tr("Contradictions found: %1. The time was not enough to look for others.").arg(conflicts.count()));
++				break;
++			}
++			if(a==POSSIBLE){
++				solved=true;
++				if(conflicts.isEmpty()){
++					result=tr("There is a timetable: the constraints do not contradict each other.");
++					hint=tr("Please generate again. If it takes long, use more searches in parallel.");
++				}
++				else
++					result=tr("Contradictions found: %1. Without the marked constraints there is a timetable.").arg(conflicts.count());
++				break;
++			}
++			state(tr("Looking for the contradiction number %1...").arg(conflicts.count()+1));
++			const int nBefore=int(conflicts.count());
++			limitOfConflict=total.elapsed()+std::min<qint64>(45000, (allTime()-total.elapsed())/4);
++			onlyCounting=(a==IMPOSSIBLE && counted);
++			const bool foundOne=findConflict(l);
++			onlyCounting=false;
++			limitOfConflict=-1;
++			if(!foundOne && !outOfTime()){
++				state(tr("The mistake is spread over many constraints. To be given up until now: %1").arg(0));
++				if(findWhatToGiveUp(l)){
++					solved=true;
++					result=(nBefore>0 ? tr("Contradictions found: %1. Without the marked constraints there is a timetable.").arg(nBefore) : tr("Without the marked constraints there is a timetable."));
++					break;
++				}
++			}
++			if(!foundOne && !conflicts.isEmpty() && conflicts.constLast().spread){
++				result=tr("The time was not enough: more constraints must probably be given up.");
++				hint=tr("Allow more time and search again.");
++				break;
++			}
++			if(!foundOne){
++				result=(conflicts.isEmpty() ? tr("No contradiction was found in this time.") : tr("Contradictions found: %1. The time was not enough to look for others.").arg(conflicts.count()));
++				hint=tr("Allow more time and search again.");
++				break;
++			}
++			showConflicts();
++		}
++	}
++
++	//everything as before
++	QList<TimeConstraint*> parts;
++	for(const Condition& c : std::as_const(conditions)){
++		if(c.time!=nullptr)
++			c.time->active=true;
++		else
++			c.space->active=true;
++	}
++	showConflicts(); //the texts are made before the parts are removed
++	for(int i=nOwn; i<conditions.count(); i++){
++		parts.append(conditions.at(i).time);
++		conditions[i].time=nullptr;
++	}
++	if(!parts.isEmpty())
++		gt.rules.removeTimeConstraints(parts);
++	gt.rules.internalStructureComputed=false;
++	if(!wasModified)
++		setRulesUnmodifiedAndOtherThings(&gt.rules);
++	students_schedule_ready=false;
++	teachers_schedule_ready=false;
++	rooms_buildings_schedule_ready=false;
++	if(wasReady){
++		QString message;
++		TimetableRepair::restore(this, before, message);
++	}
++	TimetableInteractiveForm::remembered=before;
++	form->updateBoard();
++	TimetableInteractiveForm::remembered=before;
++
++	running=false;
++	progressBar->setValue(1000);
++	closePushButton->setEnabled(true);
++	minutesSpinBox->setEnabled(true);
++	searchPushButton->setText(tr("Search again"));
++	stateLabel->setText(result);
++	if(hint.isEmpty() && !conflicts.isEmpty())
++		hint=tr("From each group, choose what you give up. Those that are marked now are only a suggestion. The changes can be undone from the History menu.");
++	hintLabel->setText(hint+QString(" ")+tr("Tries: %1, in %2 s.").arg(nTries).arg(total.elapsed()/1000));
++	acceptPushButton->setEnabled(!conflicts.isEmpty());
++}
++
++void WhyForm::showConflicts()
++{
++	const bool wasRunning=running;
++	running=true; //the marks are not changed by the user
++	tree->clear();
++	for(int n=0; n<conflicts.count(); n++){
++		const Conflict& c=conflicts.at(n);
++		QTreeWidgetItem* top=new QTreeWidgetItem(tree, {c.spread && !c.complete ? tr("The mistake is spread over many constraints. These could not be respected until now:") : c.spread ? tr("The mistake is spread over many constraints. If all these are given up, there is a timetable:")
++		 : tr("Contradiction %1").arg(n+1)+QString(" - ")+(c.certain ? tr("certain") : tr("probable: no timetable was found with only these"))});
++		QFont bold(font());
++		bold.setBold(true);
++		top->setFont(0, bold);
++		top->setForeground(0, c.certain ? QColor(207, 34, 46) : QColor(176, 116, 0));
++		for(int i : c.conditions){
++			QTreeWidgetItem* item=new QTreeWidgetItem(top, {textOf(conditions.at(i))});
++			item->setToolTip(0, item->text(0));
++			item->setData(0, Qt::UserRole, i);
++			item->setFlags(Qt::ItemIsEnabled|Qt::ItemIsUserCheckable);
++			item->setCheckState(1, c.givenUp.contains(i) ? Qt::Checked : Qt::Unchecked);
++		}
++	}
++	tree->expandAll();
++	running=wasRunning;
++	QCoreApplication::processEvents();
++}
++
++void WhyForm::acceptChanges()
++{
++	if(running)
++		return;
++	QStringList texts;
++	QHash<TimeConstraint*, QSet<QString>> ofAll; //the teachers for whom it is given up
++	QSet<int> done;
++	for(int i=0; i<tree->topLevelItemCount(); i++)
++		for(int k=0; k<tree->topLevelItem(i)->childCount(); k++){
++			const QTreeWidgetItem* item=tree->topLevelItem(i)->child(k);
++			const int n=item->data(0, Qt::UserRole).toInt();
++			if(item->checkState(1)!=Qt::Checked || done.contains(n))
++				continue;
++			done.insert(n);
++			texts.append(item->text(0));
++			const Condition& c=conditions.at(n);
++			if(c.origin!=nullptr)
++				ofAll[c.origin].insert(c.teacher);
++			else if(c.time!=nullptr)
++				c.time->active=false;
++			else
++				c.space->active=false;
++		}
++	if(texts.isEmpty())
++		return;
++	for(auto it=ofAll.constBegin(); it!=ofAll.constEnd(); it++){
++		TeacherLimit::Kind kind=TeacherLimit::OTHER;
++		int limit=0;
++		bool allow=false;
++		if(!it.key()->active || !TeacherLimit::fromAll(it.key(), kind, limit, allow))
++			continue;
++		it.key()->active=false; //it remains in the data, so that it can be used again
++		for(const Teacher* t : std::as_const(gt.rules.teachersList))
++			if(!it.value().contains(t->name)){
++				TimeConstraint* part=TeacherLimit::make(kind, t->name, limit, allow);
++				if(!gt.rules.addTimeConstraint(part))
++					delete part;
++			}
++	}
++	conditions.clear();
++	gt.rules.internalStructureComputed=false;
++	setRulesModifiedAndOtherThings(&gt.rules);
++	gt.rules.addUndoPoint(tr("Constraints that contradicted others were given up: %1").arg(texts.join(QString("; "))));
++	generateNow=true;
++	accept();
++}
+diff -ruN a/src/interface/whyform.h b/src/interface/whyform.h
+--- a/src/interface/whyform.h	1970-01-01 02:00:00.000000000 +0200
++++ b/src/interface/whyform.h	2026-12-29 14:01:19.062858767 +0200
+@@ -0,0 +1,123 @@
++/***************************************************************************
++                          whyform.h  -  description
++                             -------------------
++ Part of the contradicting constraints patch for FET, not of the official FET.
++ Derived from FET by Liviu Lalescu, Volker Dirr and contributors.
++
++ This program is free software: you can redistribute it and/or modify it
++ under the terms of the GNU Affero General Public License as published by
++ the Free Software Foundation, either version 3 of the License, or (at your
++ option) any later version.
++ ***************************************************************************/
++
++#ifndef WHYFORM_H
++#define WHYFORM_H
++
++#include <QDialog>
++#include <QElapsedTimer>
++#include <QList>
++#include <QSet>
++#include <QString>
++
++class QLabel;
++class QProgressBar;
++class QPushButton;
++class QSpinBox;
++class QTreeWidget;
++class SpaceConstraint;
++class TimeConstraint;
++class TimetableInteractiveForm;
++
++/**
++Why there is no timetable: looks for small groups of constraints that contradict each other. The engine is started again and again
++with only some of the constraints. If it finds no timetable with some of them, they are divided further (the QuickXplain
++algorithm of Ulrich Junker), first by kind and teacher or class, then one by one. From each group, a constraint is left out, and
++the search goes on until there is a timetable, because the data might have more mistakes.
++
++If there is no small group, because the mistake is spread over many constraints, the constraints are added little by little, the most
++important ones first, and those with which there is no timetable anymore are given up.
++
++The engine cannot always prove that there is no timetable. A group is certain only if FET refuses the data, or if an activity has no place
++at all; else no timetable was found in the time given, which was enough with fewer constraints.
++*/
++class WhyForm: public QDialog{
++	Q_OBJECT
++
++public:
++	explicit WhyForm(TimetableInteractiveForm* _form);
++	~WhyForm();
++
++	static bool requested; //by a button from another dialog, to be opened after that one is closed
++
++	struct Condition{ //a constraint, or the part for a teacher of a constraint for all the teachers
++		TimeConstraint* time=nullptr;
++		SpaceConstraint* space=nullptr;
++		TimeConstraint* origin=nullptr; //for all the teachers
++		QString teacher; //of the part
++		QString owner; //a teacher, class, or room
++		int type=0;
++		int rank=0; //those with a lower one are given up first
++		QSet<int> activities; //ids
++	};
++	struct Conflict{
++		QList<int> conditions;
++		QList<int> givenUp; //of them
++		bool certain;
++		bool complete=true; //the time was enough
++		bool spread; //not a small group: those that must be given up so that there is a timetable
++	};
++	const QList<Conflict>& found() const {return conflicts;}
++	bool isSolved() const {return solved;} //there is a timetable without those that are given up
++	bool generateNow=false; //the user accepted
++
++public Q_SLOTS:
++	void search();
++	void acceptChanges();
++	void reject() override;
++
++private:
++	enum Answer {POSSIBLE, NOT_FOUND, IMPOSSIBLE, STOPPED};
++
++	TimetableInteractiveForm* form;
++	QList<Condition> conditions;
++	QList<Conflict> conflicts;
++	bool running=false;
++	bool stopping=false;
++	bool solved=false;
++	int seconds=2; //for each try
++	int nTries=0;
++	QElapsedTimer total;
++	qint64 limitOfConflict=-1; //when to stop looking for a small group
++	QSet<int> stuck; //the activities with which the last search without result stopped
++	int lastStuck=-1;
++	bool counted=false; //the last answer IMPOSSIBLE was without generating
++	bool onlyCounting=false; //do not generate: enough to divide what is impossible by counting, in a moment
++
++	QLabel* stateLabel;
++	QLabel* hintLabel;
++	QSpinBox* minutesSpinBox;
++	QProgressBar* progressBar;
++	QTreeWidget* tree;
++	QPushButton* searchPushButton;
++	QPushButton* acceptPushButton;
++	QPushButton* closePushButton;
++
++	void collect();
++	Condition conditionOf(TimeConstraint* t, SpaceConstraint* s) const;
++	QString textOf(const Condition& c) const;
++	bool outOfTime();
++	qint64 allTime() const;
++	void activate(const QList<int>& l);
++	Answer tryWith(const QList<int>& l, int factor=1);
++	QList<int> flat(const QList<QList<int>>& groups) const;
++	QList<QList<int>> smallest(const QList<QList<int>>& always, const QList<QList<int>>& groups, bool changed);
++	QList<QList<int>> smallestOf(const QList<QList<int>>& groups);
++	bool findConflict(const QList<int>& l);
++	bool findWhatToGiveUp(QList<int> l);
++	void addWhatIsPossible(QList<int>& kept, const QList<int>& more, QList<int>& givenUp);
++	void splitThoseForAll(QList<int>& l);
++	void state(const QString& s);
++	void showConflicts();
++};
++
++#endif
 diff -ruN a/src/src-cl.pro b/src/src-cl.pro
---- a/src/src-cl.pro	2026-12-29 10:21:56.636515196 +0200
-+++ b/src/src-cl.pro	2026-12-29 10:21:57.302291993 +0200
+--- a/src/src-cl.pro	2026-12-29 14:01:18.394742955 +0200
++++ b/src/src-cl.pro	2026-12-29 14:01:19.062869842 +0200
 @@ -9,7 +9,7 @@
  }
  
@@ -19989,8 +21220,8 @@ diff -ruN a/src/src-cl.pro b/src/src-cl.pro
  	engine/building.h      engine/rules.h            engine/teacher.h \
  	engine/generate.h      engine/solution.h         engine/timeconstraint.h \
 diff -ruN a/src/src.pro b/src/src.pro
---- a/src/src.pro	2026-12-29 10:21:56.636593962 +0200
-+++ b/src/src.pro	2026-12-29 10:21:57.306041023 +0200
+--- a/src/src.pro	2026-12-29 14:01:18.394790275 +0200
++++ b/src/src.pro	2026-12-29 14:01:19.066092650 +0200
 @@ -9,7 +9,7 @@
  }
  
@@ -20000,12 +21231,13 @@ diff -ruN a/src/src.pro b/src/src.pro
  	engine/activitytag.cpp   engine/room.cpp             engine/subject.cpp         engine/timetableexport.cpp \
  	engine/building.cpp      engine/rules.cpp            engine/teacher.cpp \
  	engine/generate.cpp      engine/solution.cpp         engine/timeconstraint.cpp \
-@@ -117,7 +117,28 @@
+@@ -117,7 +117,29 @@
  	interface/teachersstatisticsform.cpp \
  	interface/teachersubjectsqualificationsform.cpp \
  	interface/termsform.cpp \
 +	interface/conflictreducer.cpp \
 +	interface/closestform.cpp \
++	interface/whyform.cpp \
 +	interface/timetablequality.cpp \
 +	interface/swapform.cpp \
 +	interface/diagnosisform.cpp \
@@ -20029,7 +21261,7 @@ diff -ruN a/src/src.pro b/src/src.pro
  	interface/timetablegeneratemultipleform.cpp \
  	interface/timetableprintform.cpp \
  	interface/timetableshowconflictsform.cpp \
-@@ -135,7 +156,8 @@
+@@ -135,7 +157,8 @@
  	interface/yearsform.cpp
  
  HEADERS += \
@@ -20039,12 +21271,13 @@ diff -ruN a/src/src.pro b/src/src.pro
  	engine/activitytag.h   engine/matrix.h        engine/spaceconstraint.h  engine/timetable_defs.h \
  	engine/building.h      engine/messageboxes.h  engine/studentsset.h      engine/timetableexport.h \
  	engine/generate.h      engine/room.h          engine/subject.h          engine/timetable.h \
-@@ -243,7 +265,28 @@
+@@ -243,7 +266,29 @@
  	interface/teachersstatisticsform.h \
  	interface/teachersubjectsqualificationsform.h \
  	interface/termsform.h \
 +	interface/conflictreducer.h \
 +	interface/closestform.h \
++	interface/whyform.h \
 +	interface/timetablequality.h \
 +	interface/swapform.h \
 +	interface/diagnosisform.h \
@@ -20069,8 +21302,8 @@ diff -ruN a/src/src.pro b/src/src.pro
  	interface/timetableprintform.h \
  	interface/timetableshowconflictsform.h \
 diff -ruN a/translations/fet_ro.ts b/translations/fet_ro.ts
---- a/translations/fet_ro.ts	2026-12-29 10:21:56.780353682 +0200
-+++ b/translations/fet_ro.ts	2026-12-29 10:21:57.504353708 +0200
+--- a/translations/fet_ro.ts	2026-12-29 14:01:18.513060383 +0200
++++ b/translations/fet_ro.ts	2026-12-29 14:01:19.066393204 +0200
 @@ -52569,6 +52569,14 @@
  <context>
      <name>FetMainForm_template</name>
@@ -20086,7 +21319,7 @@ diff -ruN a/translations/fet_ro.ts b/translations/fet_ro.ts
          <location filename="../src/interface/fetmainform_template.ui" line="1382"/>
          <source>Ctrl+N</source>
          <extracomment>This is the shortcut for menu item File-&gt;New. It is recommended to translate with Ctrl+N, the same as original, or with Ctrl+other letter you prefer (do not make duplicates with other shortcuts). All shortcuts are: Ctrl+N (New), Ctrl+O (Open), Ctrl+S (Save), Ctrl+Q (Quit), Ctrl+G (Generate), Ctrl+P (Print), Ctrl+A (Activity planning), Ctrl+H (Generate multiple). Please use the English keyboard modifiers name, for instance Ctrl, because otherwise the shortcuts do not work (so, even if your keyboard has another name for the Ctrl key, write &apos;Ctrl&apos;. It will work OK on all platforms. Even if you are on German keyboard, write &apos;Ctrl&apos; as in English). Maybe it would be good to translate with &apos;Ctrl+N&apos;, the same as the English original, to keep things standard.</extracomment>
-@@ -90728,4 +90736,2164 @@
+@@ -90728,4 +90736,2411 @@
          <translation>Dezactivează toate activitățile pentru anul selectat</translation>
      </message>
  </context>
@@ -21113,6 +22346,14 @@ diff -ruN a/translations/fet_ro.ts b/translations/fet_ro.ts
 +        <translation>Dacă nu se găsește un orar: unul cu toate orele puse, în care câteva limite ale profesorilor nu sunt respectate</translation>
 +    </message>
 +    <message>
++        <source>Why is it not possible?</source>
++        <translation>De ce nu se poate?</translation>
++    </message>
++    <message>
++        <source>If no timetable is found: looks for the constraints that contradict each other</source>
++        <translation>Dacă nu se găsește un orar: caută condițiile care se contrazic</translation>
++    </message>
++    <message>
 +        <source>The first of these searches to find a timetable stops the others. The best number is that of the processor&apos;s cores (here: %1). With 1, the same random seed gives the same timetable.</source>
 +        <translation>Prima căutare care găsește un orar le oprește pe celelalte. Cel mai bun număr este cel al nucleelor procesorului (aici: %1). Cu 1, aceeași sămânță aleatoare dă același orar.</translation>
 +    </message>
@@ -21239,6 +22480,42 @@ diff -ruN a/translations/fet_ro.ts b/translations/fet_ro.ts
 +        <source>Two classes have almost the same name: %1 and %2</source>
 +        <translation>Două clase au aproape același nume: %1 și %2</translation>
 +    </message>
++    <message>
++        <source>%1: locked too near each other, on %2. Asked days between them: at least %3. No timetable can be found.</source>
++        <translation>%1: blocate prea aproape una de alta, %2. Zile cerute între ele: minimum %3. Nu se poate găsi niciun orar.</translation>
++    </message>
++    <message>
++        <source>Constraints min days between activities that contradict the locked activities were made inactive: %1</source>
++        <translation>Au fost dezactivate condițiile „min zile între activități” care contrazic activitățile blocate: %1</translation>
++    </message>
++    <message>
++        <source>and %1 more</source>
++        <translation>și încă %1</translation>
++    </message>
++    <message>
++        <source>The data contradict each other</source>
++        <translation>Datele se contrazic</translation>
++    </message>
++    <message>
++        <source>With these data no timetable can be found, no matter how long it is searched:</source>
++        <translation>Cu aceste date nu se poate găsi niciun orar, oricât s-ar căuta:</translation>
++    </message>
++    <message>
++        <source>The program can correct this: the activities remain locked, and the constraint is no longer asked for them. It can be undone from the History menu.</source>
++        <translation>Programul poate corecta: activitățile rămân blocate, iar condiția nu li se mai cere. Corectarea se poate anula din meniul Istoric.</translation>
++    </message>
++    <message>
++        <source>Correct and generate</source>
++        <translation>Corectează și generează</translation>
++    </message>
++    <message>
++        <source>Generate anyway</source>
++        <translation>Generează oricum</translation>
++    </message>
++    <message>
++        <source>Cancel</source>
++        <translation>Renunță</translation>
++    </message>
 +</context>
 +<context>
 +    <name>DataCheckForm</name>
@@ -21269,6 +22546,22 @@ diff -ruN a/translations/fet_ro.ts b/translations/fet_ro.ts
 +    <message>
 +        <source>The closest timetable...</source>
 +        <translation>Cea mai apropiată variantă...</translation>
++    </message>
++    <message>
++        <source>Why is it not possible?</source>
++        <translation>De ce nu se poate?</translation>
++    </message>
++    <message>
++        <source>If no timetable is found: looks for the constraints that contradict each other. It takes a few minutes.</source>
++        <translation>Dacă nu se găsește un orar: caută condițiile care se contrazic. Durează câteva minute.</translation>
++    </message>
++    <message>
++        <source>Correct the locked ones (%1)</source>
++        <translation>Corectează blocările (%1)</translation>
++    </message>
++    <message>
++        <source>The activities remain locked; the constraint min days between activities is no longer asked for them</source>
++        <translation>Activitățile rămân blocate; condiția „min zile între activități” nu li se mai cere</translation>
 +    </message>
 +</context>
 +<context>
@@ -21836,6 +23129,193 @@ diff -ruN a/translations/fet_ro.ts b/translations/fet_ro.ts
 +    <message>
 +        <source>The chosen timetable is shown: %1. Broken constraints below 100%: %2.</source>
 +        <translation>Este arătat orarul ales: %1. Condiții sub 100% nerespectate: %2.</translation>
++    </message>
++</context>
++<context>
++    <name>WhyForm</name>
++    <message>
++        <source>Why is it not possible?</source>
++        <translation>De ce nu se poate?</translation>
++    </message>
++    <message>
++        <source>Looks for the constraints that contradict each other, by generating many times with only some of them. Nothing is changed in the data until you accept.</source>
++        <translation>Caută condițiile care se contrazic, generând de multe ori numai cu o parte din ele. Nu se schimbă nimic în date până nu acceptați.</translation>
++    </message>
++    <message>
++        <source> min</source>
++        <translation> min</translation>
++    </message>
++    <message>
++        <source>Search</source>
++        <translation>Caută</translation>
++    </message>
++    <message>
++        <source>These cannot be respected together</source>
++        <translation>Acestea nu se pot respecta împreună</translation>
++    </message>
++    <message>
++        <source>Give it up</source>
++        <translation>Renunț</translation>
++    </message>
++    <message>
++        <source>Give up those that are marked and generate</source>
++        <translation>Renunță la cele bifate și generează</translation>
++    </message>
++    <message>
++        <source>Close</source>
++        <translation>Închide</translation>
++    </message>
++    <message>
++        <source>Search for at most:</source>
++        <translation>Caută cel mult:</translation>
++    </message>
++    <message>
++        <source>All the teachers</source>
++        <translation>Toți profesorii</translation>
++    </message>
++    <message>
++        <source>%1: at most %2 gaps per week</source>
++        <translation>%1: ferestre pe săptămână, cel mult %2</translation>
++    </message>
++    <message>
++        <source>%1: at most %2 gaps per day</source>
++        <translation>%1: ferestre pe zi, cel mult %2</translation>
++    </message>
++    <message>
++        <source>%1: at most %2 days per week</source>
++        <translation>%1: zile pe săptămână, cel mult %2</translation>
++    </message>
++    <message>
++        <source>%1: at least %2 days per week</source>
++        <translation>%1: zile pe săptămână, cel puțin %2</translation>
++    </message>
++    <message>
++        <source>%1: at most %2 hours per day</source>
++        <translation>%1: ore pe zi, cel mult %2</translation>
++    </message>
++    <message>
++        <source>%1: at least %2 hours per day</source>
++        <translation>%1: ore pe zi, cel puțin %2</translation>
++    </message>
++    <message>
++        <source>%1: at most %2 hours in a row</source>
++        <translation>%1: ore la rând, cel mult %2</translation>
++    </message>
++    <message>
++        <source>%1: locked on %2</source>
++        <translation>%1: blocată %2</translation>
++    </message>
++    <message>
++        <source>%1: days between the %2 activities, at least %3</source>
++        <translation>%1: zile între cele %2 activități, minimum %3</translation>
++    </message>
++    <message>
++        <source>%1: not available at %2 hours of the week</source>
++        <translation>%1: ore indisponibile pe săptămână: %2</translation>
++    </message>
++    <message>
++        <source>The mistake is spread over many constraints. To be given up until now: %1</source>
++        <translation>Greșeala este răspândită pe multe condiții. De renunțat până acum: %1</translation>
++    </message>
++    <message>
++        <source>Stop</source>
++        <translation>Oprește</translation>
++    </message>
++    <message>
++        <source>Placing the hours without any constraint...</source>
++        <translation>Se pun orele fără nicio condiție...</translation>
++    </message>
++    <message>
++        <source>Stopped.</source>
++        <translation>Oprit.</translation>
++    </message>
++    <message>
++        <source>The hours do not fit even without any constraint.</source>
++        <translation>Orele nu încap nici fără nicio condiție.</translation>
++    </message>
++    <message>
++        <source>There are too many hours for a class or a teacher, or more activities at the same time than possible. Please use Check.</source>
++        <translation>Sunt prea multe ore la o clasă sau la un profesor. Folosiți Verifică.</translation>
++    </message>
++    <message>
++        <source>Generating with all the constraints...</source>
++        <translation>Se generează cu toate condițiile...</translation>
++    </message>
++    <message>
++        <source>Contradictions found: %1. Are there others?</source>
++        <translation>Contradicții găsite: %1. Mai sunt și altele?</translation>
++    </message>
++    <message>
++        <source>No contradiction was found in this time.</source>
++        <translation>Nu s-a găsit nicio contradicție în acest timp.</translation>
++    </message>
++    <message>
++        <source>Contradictions found: %1. The time was not enough to look for others.</source>
++        <translation>Contradicții găsite: %1. Timpul nu a ajuns pentru a căuta și altele.</translation>
++    </message>
++    <message>
++        <source>There is a timetable: the constraints do not contradict each other.</source>
++        <translation>Există un orar: condițiile nu se contrazic.</translation>
++    </message>
++    <message>
++        <source>Please generate again. If it takes long, use more searches in parallel.</source>
++        <translation>Generați din nou. Dacă durează mult, folosiți mai multe căutări în paralel.</translation>
++    </message>
++    <message>
++        <source>Contradictions found: %1. Without the marked constraints there is a timetable.</source>
++        <translation>Contradicții găsite: %1. Fără condițiile bifate, orarul se poate face.</translation>
++    </message>
++    <message>
++        <source>Looking for the contradiction number %1...</source>
++        <translation>Se caută contradicția numărul %1...</translation>
++    </message>
++    <message>
++        <source>Without the marked constraints there is a timetable.</source>
++        <translation>Fără condițiile bifate, orarul se poate face.</translation>
++    </message>
++    <message>
++        <source>The time was not enough: more constraints must probably be given up.</source>
++        <translation>Timpul nu a ajuns: probabil trebuie să renunțați la mai multe condiții.</translation>
++    </message>
++    <message>
++        <source>Allow more time and search again.</source>
++        <translation>Dați mai mult timp și căutați din nou.</translation>
++    </message>
++    <message>
++        <source>Search again</source>
++        <translation>Caută din nou</translation>
++    </message>
++    <message>
++        <source>From each group, choose what you give up. Those that are marked now are only a suggestion. The changes can be undone from the History menu.</source>
++        <translation>Alegeți din fiecare grup la ce renunțați. Ce este bifat acum este doar o propunere. Schimbările se pot anula din meniul Istoric.</translation>
++    </message>
++    <message>
++        <source>Tries: %1, in %2 s.</source>
++        <translation>Încercări: %1, în %2 s.</translation>
++    </message>
++    <message>
++        <source>The mistake is spread over many constraints. These could not be respected until now:</source>
++        <translation>Greșeala este răspândită pe multe condiții. Până acum, acestea nu au putut fi respectate:</translation>
++    </message>
++    <message>
++        <source>The mistake is spread over many constraints. If all these are given up, there is a timetable:</source>
++        <translation>Greșeala este răspândită pe multe condiții. Renunțând la toate acestea, orarul se poate face:</translation>
++    </message>
++    <message>
++        <source>Contradiction %1</source>
++        <translation>Contradicția %1</translation>
++    </message>
++    <message>
++        <source>certain</source>
++        <translation>sigur</translation>
++    </message>
++    <message>
++        <source>probable: no timetable was found with only these</source>
++        <translation>probabil: nu s-a găsit niciun orar doar cu acestea</translation>
++    </message>
++    <message>
++        <source>Constraints that contradicted others were given up: %1</source>
++        <translation>S-a renunțat la condiții care le contraziceau pe altele: %1</translation>
 +    </message>
 +</context>
 +<context>

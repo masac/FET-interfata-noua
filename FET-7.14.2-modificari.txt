@@ -44,6 +44,7 @@ Ce se adaugă:
   - păstrarea automată a ultimului orar al fiecărui fișier;
   - suplinirea profesorilor absenți;
   - când nu se poate respecta tot, cea mai apropiată variantă de orar;
+  - "De ce nu se poate?": găsirea condițiilor care se contrazic;
   - diagnosticul orarului, schimbări recomandate și mai multe variante din care se alege.
 
 Ce NU se schimbă:
@@ -55,22 +56,22 @@ Ce NU se schimbă:
 
 2. FIȘIERELE MODIFICATE ȘI CELE NOI
 
-Total: 46 de fișiere noi (circa 14300 de linii) și 17 fișiere existente modificate.
+Total: 48 de fișiere noi (circa 15400 de linii) și 19 fișiere existente modificate.
 
 Fișiere noi (linii în .cpp + .h):
   engine/generate_bits.h (pookey)              256
   engine/generate_checks.h (pookey)            427
   engine/manualmovecheck                 48 +   42   verificarea unei mutări manuale
   interface/timetableinteractiveform   2909 +  387   orarul interactiv
-  interface/mainworkspace               663 +   90   fereastra principală
+  interface/mainworkspace               704 +   91   fereastra principală
   interface/quickdataform              1533 +  165   introducerea rapidă
-  interface/generationprogress          360 +  115   progresul generării
+  interface/generationprogress          369 +  116   progresul generării
   interface/parallelgeneration          308 +  123   căutările paralele
-  interface/datacheckform               356 +   44   verificarea datelor
+  interface/datacheckform               524 +   61   verificarea datelor
   interface/timetablerepair             645 +   48   repararea orarului
   interface/timetableprint              557 +  135   PDF și previzualizare
   interface/conflictreducer             477 +  118   mai puține conflicte
-  interface/improveform                 212 +   51   fereastra Îmbunătățește
+  interface/improveform                 213 +   51   fereastra Îmbunătățește
   interface/timetablekeeper             139 +   38   păstrarea orarului
   interface/timetableexcel              324 +   54   exportul în Excel
   interface/substitutionform            351 +   70   suplinirea
@@ -81,7 +82,8 @@ Fișiere noi (linii în .cpp + .h):
   interface/swapform                    307 +   78   schimbările recomandate
   interface/diagnosisform               175 +   58   diagnosticul orarului
   interface/variantsform                315 +   76   mai multe variante
-  interface/closestform                 712 +  128   cea mai apropiată variantă
+  interface/whyform                     747 +  123   de ce nu se poate face orarul
+  interface/closestform                 752 +  135   cea mai apropiată variantă
 
 Fișiere existente (linii adăugate / șterse):
   engine/CMakeLists.txt                       2 /    0
@@ -90,17 +92,19 @@ Fișiere existente (linii adăugate / șterse):
   engine/spaceconstraint.cpp                  4 /    0
   engine/timeconstraint.cpp                   4 /    0
   engine/timetable_defs.cpp                  12 /    8   (pookey)
-  interface/CMakeLists.txt                   21 /    0
+  interface/CMakeLists.txt                   22 /    0
   interface/fet.cpp                            4 /    0
-  interface/fetmainform.cpp                  63 /    0
+  interface/longtextmessagebox.cpp            8 /    1
+  interface/longtextmessagebox.h              2 /    0
+  interface/fetmainform.cpp                  66 /    0
   interface/fetmainform.h                     2 /    0
   interface/fetmainform_template.ui          19 /    0
-  interface/timetablegenerateform.cpp       132 /   21
-  interface/timetablegenerateform.h          15 /    1
+  interface/timetablegenerateform.cpp       146 /   21
+  interface/timetablegenerateform.h          17 /    1
   interface/utilities.cpp                    15 /    0
   src-cl.pro                                  3 /    2
-  src.pro                                    45 /    2
-  translations/fet_ro.ts                   2168 /    0
+  src.pro                                    47 /    2
+  translations/fet_ro.ts                   2415 /    0
 
 Acțiunile noi din meniuri:
   Date > Introducere rapidă a datelor   Ctrl+Shift+D
@@ -326,7 +330,18 @@ Imposibil:
   - profesorul are mai puține ore pe săptămână decât minimul cerut într-o zi;
   - o activitate nu are nicio poziție în care toți profesorii și elevii ei sunt liberi;
   - o sală cerută la 100% este necesară mai multe ore decât este disponibilă;
-  - activitățile împărțite nu pot fi distanțate cât cere o constrângere de 100%.
+  - activitățile împărțite nu pot fi distanțate cât cere o constrângere de 100%;
+  - activități blocate mai aproape una de alta decât cere "min zile între activități".
+
+Ultima verificare este valabilă și sub 100%: din versiunea 6.4.0, FET nu pune mai mult de
+două activități din aceeași constrângere în aceeași zi, indiferent de pondere. Dacă trei
+sunt blocate în aceeași zi, căutarea se oprește după câteva activități. Exemplu:
+Brazil/2/EEBLJ-Diurno.fet, cu patru astfel de grupuri (nota de lângă fișier menționează unul).
+Butonul "Corectează blocările" dezactivează constrângerea și, dacă au rămas activități
+neblocate, adaugă una nouă pentru ele. Blocările nu se schimbă. Programul întreabă și
+înainte de generare. După corectare, fișierul se generează în 0,2 s, iar rezultatul este
+acceptat de fet-cl oficial. Din cele 267 de exemple oficiale citite, este semnalat numai
+acesta.
 
 Avertismente:
   - profesori cu puțină libertate (cel puțin 90% din orele posibile);
@@ -419,6 +434,36 @@ Diagnosticul, schimbările recomandate și variantele
 Punctajul folosit la ordonare: 3 x suma ponderilor încălcate + 3 x ferestrele claselor +
 ferestrele profesorilor + zilele cu o oră + materiile repetate + 0,7 x zilele lungi +
 0,3 x zilele cu ore ale profesorilor. Este o alegere a mea și merită discutată.
+
+
+De ce nu se poate? (whyform)
+
+Caută grupuri mici de constrângeri care nu se pot respecta împreună. Se deschide din
+fereastra de generare și din Verifică.
+
+  1. Se generează fără nicio constrângere, ca să se vadă dacă orele încap și cât durează.
+  2. Se generează cu toate. Dacă nu se poate, constrângerile sunt împărțite cu algoritmul
+     QuickXplain (Ulrich Junker): întâi grupate după tip și profesor sau clasă, apoi una câte
+     una. O limită pentru toți profesorii este împărțită pe profesori.
+  3. Fiecare încercare începe cu numărătorile din Verifică și cu precompute(). Dacă acestea
+     arată că este imposibil, nu se mai generează. Mesajele FET nu se afișează în acest timp
+     (LongTextMessageBox::quiet).
+  4. Din fiecare grup se propune renunțarea la o constrângere, cea mai puțin importantă, și
+     se caută mai departe, până când orarul se poate face.
+  5. Dacă nu se găsește un grup mic în cel mult 45 s, constrângerile se adaugă treptat, cele
+     mai importante întâi, iar cele cu care nu se mai găsește un orar sunt propuse pentru
+     renunțare.
+
+Motorul nu poate dovedi mereu că un orar este imposibil. Un grup este "sigur" dacă FET refuză
+datele, dacă numărătoarea arată greșeala sau dacă o activitate nu are niciun loc. Altfel
+este "probabil": nu s-a găsit un orar în timpul dat. Datele se schimbă numai la acceptare,
+prin dezactivarea constrângerilor bifate, cu un punct în Istoric.
+
+Rezultate (2 procesoare):
+  - Brazil/2/EEBLJ-Diurno.fet: cele 4 contradicții, în 1,3 s;
+  - Târgu Mureș, cu zile prea puține pentru unii profesori: 1 și 3 contradicții, 6 și 51 s;
+  - activityum/GSSS-FET-v1.fet: fără răspuns complet în 3 minute.
+După acceptare, orarul s-a putut genera la toate cazurile rezolvate.
 
 
 Cea mai apropiată variantă (closestform)
@@ -516,6 +561,7 @@ Testat automat, cu interfața reală pe un ecran virtual (Ubuntu 24.04, compilat
   - orarele îmbunătățite din 10 fișiere, acceptate de fet-cl oficial;
   - diagnosticul, schimbările recomandate și variantele pe Oradea, Târgu Mureș și școala
     demonstrativă; orarele salvate au fost acceptate de fet-cl oficial;
+  - "De ce nu se poate?" pe 3 școli, cu greșeli puse intenționat, și pe EEBLJ-Diurno;
   - cea mai apropiată variantă: acceptare, refuz, închidere, după generare și după reparare;
     orarele salvate la test au trecut și de fet-cl oficial.
 
