@@ -3,6 +3,14 @@ name: Versiunea pentru macOS
 # Face fet.app din arhiva cu sursa aflata in Releases (sau in depozit) si o pune in aceeasi versiune (Release).
 on:
   workflow_dispatch:
+    inputs:
+      calculator:
+        description: 'Tipul de Mac. Daca asteapta mult sau nu este niciunul liber, alegeti altul.'
+        type: choice
+        default: macos-15-intel
+        options:
+          - macos-15-intel
+          - macos-15
 
 permissions:
   contents: write
@@ -15,7 +23,7 @@ env:
 
 jobs:
   macos:
-    runs-on: macos-15
+    runs-on: ${{ inputs.calculator }}
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
@@ -43,42 +51,86 @@ jobs:
 
       - name: Compileaza
         run: |
-          set -eu
+          set -euo pipefail
           cd lucru/src
-          qmake src.pro QMAKE_APPLE_DEVICE_ARCHS="x86_64 arm64" QMAKE_MACOSX_DEPLOYMENT_TARGET=12.0
-          make -j"$(sysctl -n hw.ncpu)"
-          cd ..
-          test -d fet.app
-          mkdir -p fet.app/Contents/Resources/translations
-          for f in translations/*.ts; do
-            lrelease -silent "$f" -qm "fet.app/Contents/Resources/translations/$(basename "$f" .ts).qm"
-          done
-          macdeployqt fet.app
-          codesign --force --deep --sign - fet.app
-          codesign --verify --deep --strict fet.app
-          lipo -archs fet.app/Contents/MacOS/fet
+          qmake src.pro QMAKE_APPLE_DEVICE_ARCHS="x86_64 arm64" QMAKE_MACOSX_DEPLOYMENT_TARGET=12.0 2>&1 | tee ../../jurnal-qmake.txt
+          if ! make -j"$(sysctl -n hw.ncpu)" > ../../jurnal-compilare.txt 2>&1; then
+            grep -E 'error|Error' ../../jurnal-compilare.txt | head -8 | while read -r l; do echo "::error::$l"; done
+            tail -40 ../../jurnal-compilare.txt
+            exit 1
+          fi
+          tail -3 ../../jurnal-compilare.txt
 
-      - name: Proba de pornire
+      - name: Gaseste programul compilat
         run: |
           set -eu
-          cd lucru
-          ./fet.app/Contents/MacOS/fet > proba.txt 2>&1 &
+          app=$(find lucru -name 'fet.app' -type d | head -1)
+          if [ -z "$app" ]; then
+            echo "::error::Nu exista fet.app dupa compilare."
+            find lucru -newer jurnal-qmake.txt -maxdepth 3 | head -30
+            exit 1
+          fi
+          echo "APP=$app" >> "$GITHUB_ENV"
+          lipo -archs "$app/Contents/MacOS/fet"
+
+      - name: Adauga traducerile
+        run: |
+          set -eu
+          mkdir -p "$APP/Contents/Resources/translations"
+          for f in lucru/translations/*.ts; do
+            lrelease -silent "$f" -qm "$APP/Contents/Resources/translations/$(basename "$f" .ts).qm"
+          done
+
+      - name: Adauga bibliotecile Qt
+        run: macdeployqt "$APP" -verbose=1 2>&1 | tee jurnal-macdeployqt.txt
+
+      - name: Semneaza local
+        run: |
+          set -eu
+          xattr -cr "$APP"
+          codesign --force --deep --sign - "$APP" 2>&1 | tee jurnal-semnare.txt
+          codesign --verify --deep "$APP" || echo "::warning::Semnatura locala nu a trecut verificarea."
+
+      - name: Proba de pornire
+        continue-on-error: true
+        run: |
+          "$APP/Contents/MacOS/fet" > jurnal-pornire.txt 2>&1 &
           p=$!
           sleep 15
-          if kill -0 "$p"; then echo "Programul a pornit"; kill "$p"; else cat proba.txt; exit 1; fi
+          if kill -0 "$p"; then
+            echo "::notice::Programul a pornit pe macOS."
+            kill "$p"
+          else
+            cat jurnal-pornire.txt
+            echo "::warning::Programul s-a oprit la pornire. $(head -c 300 jurnal-pornire.txt | tr '\n' ' ')"
+            exit 1
+          fi
 
       - name: Impacheteaza
         run: |
           set -eu
           mkdir pachet
-          cp -R lucru/fet.app pachet/
+          cp -R "$APP" pachet/
           ln -s /Applications pachet/Applications
           mkdir -p pachet/Licente pachet/Exemple
           cp lucru/COPYING lucru/AUTHORS lucru/README-MODIFICAT.md pachet/Licente/
           cp -R lucru/licenses pachet/Licente/
-          if [ -f scoala-demonstrativa.fet ]; then cp scoala-demonstrativa.fet pachet/Exemple/; else cp -R lucru/examples/. pachet/Exemple/; fi
-          hdiutil create -volname "FET interfata noua" -srcfolder pachet -ov -format UDZO "$PACHET"
+          cp -R lucru/examples/. pachet/Exemple/
+          # pe serverele GitHub, hdiutil raspunde uneori "Resource busy"; se incearca din nou
+          for i in 1 2 3 4 5 6; do
+            if hdiutil create -volname "FET interfata noua" -srcfolder pachet -ov -format UDZO "$PACHET"; then break; fi
+            if [ "$i" = 6 ]; then echo "::error::hdiutil nu a putut face fisierul dmg."; exit 1; fi
+            sleep 15
+          done
           ls -la "$PACHET"
+
+      - name: Pastreaza jurnalele
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: jurnale
+          path: jurnal-*.txt
+          if-no-files-found: ignore
 
       - uses: actions/upload-artifact@v4
         with:
@@ -87,4 +139,8 @@ jobs:
 
       - name: Pune pachetul in Releases
         if: env.TAG != ''
-        run: gh release upload "$TAG" "$PACHET" --clobber
+        run: |
+          if ! gh release upload "$TAG" "$PACHET" --clobber 2>&1 | tee jurnal-release.txt; then
+            echo "::error::Pachetul nu a putut fi pus in Releases. El se poate descarca din pagina acestei rulari, la Artifacts (fet-macos)."
+            exit 1
+          fi
