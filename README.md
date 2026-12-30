@@ -23,7 +23,8 @@ Versiune modificată a programului liber de făcut orare **FET 7.14.2**, pentru 
 - suplinirea profesorilor, cu mutarea orelor din acea zi, registru și statistică
 - planificarea profesorilor de serviciu
 
-<img width="1919" height="1050" alt="image" src="https://github.com/user-attachments/assets/9f59f73c-7038-44df-8b68-64fa84f14fab" />
+<img width="1919" height="1049" alt="image" src="https://github.com/user-attachments/assets/c678cd1a-ba39-4ac5-88b9-0b4aa4bbad93" />
+
 
 
 Ghid de utilizare cu imagini: [română](Ghid-de-utilizare-FET-interfata-noua.pdf) · [English](User-guide-FET-new-interface.pdf)
