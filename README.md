@@ -9,7 +9,9 @@ Versiune modificată a programului liber de făcut orare **FET 7.14.2**, pentru 
 - fereastră principală cu butoane mari și orarul întregii școli
 - mutarea orelor cu mouse-ul, cu lista suprapunerilor
 - asistent pas cu pas la prima utilizare
-- introducerea rapidă a datelor și verificarea lor
+- introducerea rapidă a datelor, modificarea lor în același tabel, copierea la clasele paralele și verificarea lor
+- câți profesori pot veni la fiecare oră, față de câte clase au nevoie
+- limite puse deodată unui grup de profesori
 - norma profesorilor, comparată cu orele primite
 - generare mai rapidă și mai multe căutări în paralel
 - repararea și îmbunătățirea unui orar existent
@@ -18,13 +20,15 @@ Versiune modificată a programului liber de făcut orare **FET 7.14.2**, pentru 
 - mai puține ferestre la profesori
 - „De ce nu se poate?”: găsește condițiile care se contrazic
 - găsirea și corectarea orelor blocate care fac orarul imposibil
-- PDF cu previzualizare și export Excel
+- PDF cu previzualizare, titlu, semnături și mai multe orare pe pagină; export Excel; culori alese de dumneavoastră
 - pagină cu orarul pentru telefon, care merge și fără internet
 - suplinirea profesorilor, cu mutarea orelor din acea zi, registru și statistică
-- planificarea profesorilor de serviciu
+- când nimeni nu poate suplini: orarul acelei zile refăcut, fără ferestre la clase
+- planificarea profesorilor de serviciu; profesori și săli libere la fiecare oră
+- pregătirea anului școlar următor, unirea a două școli, salvarea unei copii fără numele reale
+- după o întrerupere de curent, recuperarea orarului găsit până atunci
 
-<img width="1919" height="1049" alt="image" src="https://github.com/user-attachments/assets/c678cd1a-ba39-4ac5-88b9-0b4aa4bbad93" />
-
+<img width="1919" height="1050" alt="image" src="https://github.com/user-attachments/assets/9f59f73c-7038-44df-8b68-64fa84f14fab" />
 
 
 Ghid de utilizare cu imagini: [română](Ghid-de-utilizare-FET-interfata-noua.pdf) · [English](User-guide-FET-new-interface.pdf)
@@ -61,4 +65,4 @@ Licența este **GNU AGPL versiunea 3**, ca la FET; vedeți fișierul [LICENSE](L
 Programul este oferit fără nicio garanție. Pachetul conține și bibliotecile Qt, cu licențele lor în `share/doc/fet/licenses` (Linux) sau `doc/licenses` (Windows).
 
 ---
-**English:** unofficial modified version of FET 7.14.2 (December 2026), not made or supported by the FET authors. For Linux Mint 22, Windows 10/11 and macOS 12 or later. It adds a new main window, moving activities with the mouse, a faster engine (patches by pookey), repair and improvement of timetables, PDF, Excel and phone output, a step-by-step assistant, alternatives when no timetable is possible, teacher norms, substitutions and duty planning. See the [user guide](User-guide-FET-new-interface.pdf). GNU AGPL v3. The complete source is in Releases.
+**English:** unofficial modified version of FET 7.14.2 (December 2026), not made or supported by the FET authors. For Linux Mint 22, Windows 10/11 and macOS 12 or later. It adds a new main window, moving activities with the mouse, a faster engine (patches by pookey), repair and improvement of timetables, PDF, Excel and phone output, a step-by-step assistant, alternatives when no timetable is possible, teacher norms and groups, substitutions and duty planning, preparing the next school year, joining two schools, and saving a copy without the real names. See the [user guide](User-guide-FET-new-interface.pdf). GNU AGPL v3. The complete source is in Releases.
