@@ -1,5 +1,7 @@
 # FET cu interfață nouă (versiune neoficială)
 
+**Română** · [English](README-EN.md)
+
 Versiune modificată a programului liber de făcut orare **FET 7.14.2**, pentru Linux Mint 22, Windows 10/11 (64 de biți) și macOS 12 sau mai nou.
 **Nu este versiunea oficială** și nu este făcută sau susținută de autorii FET. Programul oficial se găsește la <https://lalescu.ro/liviu/fet/>.
 
@@ -12,25 +14,27 @@ Versiune modificată a programului liber de făcut orare **FET 7.14.2**, pentru 
 - introducerea rapidă a datelor, modificarea lor în același tabel, copierea la clasele paralele și verificarea lor
 - câți profesori pot veni la fiecare oră, față de câte clase au nevoie
 - limite puse deodată unui grup de profesori
+- pagină în care profesorii aleg pe telefon când pot veni, iar programul le citește răspunsurile
+- pagină cu încadrarea, pe care o completează altcineva; se încarcă numai diferențele
+- preferințe ale profesorilor, respectate dacă se poate
 - norma profesorilor, comparată cu orele primite
 - generare mai rapidă și mai multe căutări în paralel
 - repararea și îmbunătățirea unui orar existent
 - când orarul nu se poate face: mai multe alternative, în care se schimbă doar câteva condiții ale profesorilor
-- diagnosticul orarului, schimbări recomandate și mai multe variante comparate
-- mai puține ferestre la profesori
+- diagnosticul orarului, cu semn la rândurile care au o soluție; schimbări recomandate și mai multe variante comparate
+- „Ce se întâmplă dacă…?”: ce ar însemna pentru ceilalți cererea unui profesor
+- mai puține ferestre la toți profesorii sau numai la unul; tabel care arată dacă orarul este echitabil
 - „De ce nu se poate?”: găsește condițiile care se contrazic
 - găsirea și corectarea orelor blocate care fac orarul imposibil
-- PDF cu previzualizare, titlu, semnături și mai multe orare pe pagină; export Excel; culori alese de dumneavoastră
+- PDF cu previzualizare, titlu, semnături și mai multe orare pe pagină; export Excel; zilele sus sau pe lateral, tabel și de la dreapta la stânga; culori alese de dumneavoastră
 - pagină cu orarul pentru telefon, care merge și fără internet
-- suplinirea profesorilor, cu mutarea orelor din acea zi, registru și statistică
+- suplinirea profesorilor, pentru o zi sau pentru mai multe săptămâni, cu mutarea orelor din acea zi, registru și statistică
 - când nimeni nu poate suplini: orarul acelei zile refăcut, fără ferestre la clase
 - planificarea profesorilor de serviciu; profesori și săli libere la fiecare oră
 - pregătirea anului școlar următor, unirea a două școli, salvarea unei copii fără numele reale
 - după o întrerupere de curent, recuperarea orarului găsit până atunci
 
-<img width="1919" height="1052" alt="image" src="https://github.com/user-attachments/assets/02484918-020a-4b80-a93c-fdc47ed92abc" />
-
-
+<img width="1919" height="1050" alt="image" src="https://github.com/user-attachments/assets/9f59f73c-7038-44df-8b68-64fa84f14fab" />
 
 
 Ghid de utilizare cu imagini: [română](Ghid-de-utilizare-FET-interfata-noua.pdf) · [English](User-guide-FET-new-interface.pdf)
@@ -67,4 +71,4 @@ Licența este **GNU AGPL versiunea 3**, ca la FET; vedeți fișierul [LICENSE](L
 Programul este oferit fără nicio garanție. Pachetul conține și bibliotecile Qt, cu licențele lor în `share/doc/fet/licenses` (Linux) sau `doc/licenses` (Windows).
 
 ---
-**English:** unofficial modified version of FET 7.14.2 (December 2026), not made or supported by the FET authors. For Linux Mint 22, Windows 10/11 and macOS 12 or later. It adds a new main window, moving activities with the mouse, a faster engine (patches by pookey), repair and improvement of timetables, PDF, Excel and phone output, a step-by-step assistant, alternatives when no timetable is possible, teacher norms and groups, substitutions and duty planning, preparing the next school year, joining two schools, and saving a copy without the real names. See the [user guide](User-guide-FET-new-interface.pdf). GNU AGPL v3. The complete source is in Releases.
+**English:** unofficial modified version of FET 7.14.2 (December 2026), not made or supported by the FET authors. For Linux Mint 22, Windows 10/11 and macOS 12 or later. It adds a new main window, moving activities with the mouse, a faster engine (patches by pookey), repair and improvement of timetables, PDF, Excel and phone output, a step-by-step assistant, alternatives when no timetable is possible, teacher norms and groups, pages on which teachers choose their hours on the phone and somebody else can fill in who teaches what, yellow preferences, a what-if check, substitutions and duty planning, PDF and Excel with the days on the side or from right to left, preparing the next school year, joining two schools, and saving a copy without the real names. See the [user guide](User-guide-FET-new-interface.pdf). GNU AGPL v3. The complete source is in Releases.

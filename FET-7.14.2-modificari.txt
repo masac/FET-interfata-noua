@@ -1,6 +1,6 @@
 FET 7.14.2 - MODIFICĂRI PROPUSE LA INTERFAȚĂ ȘI LA PORNIREA GENERĂRII
 Descriere pentru autorul programului
-30 decembrie 2026
+31 decembrie 2026
 
 
 CUPRINS
@@ -56,6 +56,12 @@ Ce se adaugă:
   - câți profesori pot veni la fiecare oră; profesori și săli libere;
   - anul școlar următor, unirea a două fișiere și copia fără numele reale;
   - păstrarea celui mai bun orar incomplet, dacă se oprește calculatorul;
+  - pagini HTML în care profesorii aleg orele, iar altcineva completează încadrarea; același
+    lucru în Excel;
+  - preferințe ale profesorilor (sub 100%), marcate cu galben;
+  - încercarea unei cereri a unui profesor, înainte de a o accepta; tabelul de echitate;
+  - absențe pe o perioadă;
+  - tabele cu zilele pe lateral sau de la dreapta la stânga, în PDF și Excel;
   - diagnosticul orarului, schimbări recomandate și mai multe variante din care se alege.
 
 Ce NU se schimbă:
@@ -67,46 +73,54 @@ Ce NU se schimbă:
 
 2. FIȘIERELE MODIFICATE ȘI CELE NOI
 
-Total: 72 de fișiere noi (circa 22700 de linii) și 19 fișiere existente modificate.
+Total: 88 de fișiere noi (circa 28900 de linii) și 19 fișiere existente modificate.
 
 Fișiere noi (linii în .cpp + .h):
   engine/generate_bits.h (pookey)              256
   engine/generate_checks.h (pookey)            427
   engine/manualmovecheck                48 +   42   verificarea unei mutări manuale
-  interface/timetableinteractiveform  2952 +  392   orarul interactiv
-  interface/mainworkspace             1207 +  126   fereastra principală
-  interface/quickdataform             2173 +  219   introducerea rapidă
+  interface/timetableinteractiveform  3299 +  403   orarul interactiv
+  interface/mainworkspace             1255 +  131   fereastra principală
+  interface/quickdataform             2838 +  265   introducerea rapidă
   interface/generationprogress         375 +  116   progresul generării
   interface/parallelgeneration         351 +  132   căutările paralele
   interface/datacheckform              525 +   61   verificarea datelor
-  interface/timetablerepair            645 +   48   repararea orarului
-  interface/timetableprint             674 +  150   PDF și previzualizare
+  interface/timetablerepair            646 +   48   repararea orarului
+  interface/timetableprint             871 +  173   PDF și previzualizare
   interface/conflictreducer            477 +  118   mai puține conflicte
-  interface/improveform                213 +   51   fereastra Îmbunătățește
+  interface/improveform                345 +   54   fereastra Îmbunătățește
   interface/timetablekeeper            206 +   46   păstrarea orarului
-  interface/timetableexcel             324 +   54   exportul în Excel
-  interface/substitutionform           652 +  101   suplinirea
+  interface/timetableexcel             291 +   57   exportul în Excel
+  interface/substitutionform           667 +  101   suplinirea
   interface/substitutionregister       362 +   73   registrul suplinirilor
   interface/dutyform                   571 +   87   profesorii de serviciu
   interface/phonepage                  193 +   35   pagina pentru telefon
-  interface/rowactions                 187 +   48   meniul rândurilor selectate
+  interface/rowactions                 226 +   53   meniul rândurilor selectate
   interface/teacherchangeform          200 +   52   schimbarea profesorului
   interface/compareform                480 +   95   comparația orarelor
   interface/timetablequality           237 +   80   ferestre, zile cu o oră, zile lungi
-  interface/swapform                   307 +   78   schimbările recomandate
-  interface/diagnosisform              175 +   58   diagnosticul orarului
+  interface/swapform                   361 +  109   schimbările recomandate
+  interface/diagnosisform              338 +   91   diagnosticul orarului
   interface/variantsform               315 +   76   mai multe variante
   interface/whyform                    748 +  123   de ce nu se poate face orarul
   interface/closestform                902 +  145   alternativele
-  interface/normspage                  248 +   55   norma profesorilor
+  interface/normspage                  259 +   57   norma profesorilor
   interface/daymoves                   311 +   77   mutările dintr-o zi cu absențe
   interface/assistantpanel             266 +   74   asistentul
-  interface/teachergroups              251 +   71   grupurile de profesori
+  interface/teachergroups              270 +   75   grupurile de profesori
   interface/usercolors                 159 +   59   culorile alese
   interface/weekhoursform              308 +   63   cine poate veni, cine este liber
   interface/filetools                  624 +   96   copia fără nume, unirea fișierelor
   interface/nextyearform               260 +   64   anul școlar următor
-  interface/dayrebuild                 854 +  121   o zi refăcută fără profesorii absenți
+  interface/dayrebuild                 869 +  123   o zi refăcută fără profesorii absenți
+  interface/phoneforms                 635 +   50   paginile de completat, HTML
+  interface/assignmentsheet            606 +   79   încadrarea: diferențele și tabelul Excel
+  interface/spreadsheetfile            739 +   89   citirea și scrierea .xlsx și .ods
+  interface/optionssheet               406 +   68   fișele profesorilor, în Excel
+  interface/optionspreview             280 +   91   verificarea răspunsurilor primite
+  interface/periodabsence              412 +   74   absența pe mai multe zile
+  interface/fairnessform               259 +   59   este orarul echitabil?
+  interface/whatifform                 375 +   89   ce se întâmplă dacă?
 
 Fișiere existente (linii adăugate / șterse):
   engine/CMakeLists.txt                      2 /    0
@@ -115,7 +129,7 @@ Fișiere existente (linii adăugate / șterse):
   engine/spaceconstraint.cpp                 4 /    0
   engine/timeconstraint.cpp                  4 /    0
   engine/timetable_defs.cpp                 12 /    8   (pookey)
-  interface/CMakeLists.txt                  34 /    0
+  interface/CMakeLists.txt                  42 /    0
   interface/fet.cpp                          4 /    0
   interface/longtextmessagebox.cpp           8 /    1
   interface/longtextmessagebox.h             2 /    0
@@ -126,8 +140,8 @@ Fișiere existente (linii adăugate / șterse):
   interface/timetablegenerateform.h         17 /    1
   interface/utilities.cpp                   15 /    0
   src-cl.pro                                 3 /    2
-  src.pro                                   71 /    2
-  translations/fet_ro.ts                  3964 /    0
+  src.pro                                   87 /    2
+  translations/fet_ro.ts                  5559 /    0
 
 Acțiunile noi din meniuri:
   Date > Introducere rapidă a datelor   Ctrl+Shift+D
@@ -270,6 +284,11 @@ Disponibilitate
     marchează prin tragere cu mouse-ul.
   - Rezultatul se scrie în constrângerile obișnuite "not available times".
   - Un clic pe o oră din antet o marchează la toți cei afișați.
+  - "Preferă să nu" (galben): o ConstraintActivitiesPreferredTimeSlots numai pentru profesor, cu
+    ponderea 65%, care permite celelalte ore. Este recunoscută după formă la redeschidere. Am
+    măsurat și 80% (o școală grea s-a generat mai încet) și 50% (mai puține respectate). Cât timp
+    profesorul nu are nicio activitate, constrângerea este inactivă (marcaj FET-WAITING în
+    comentariu), fiindcă FET refuză o astfel de constrângere fără activități.
 
 Limite
   - Câte un rând pentru fiecare profesor sau clasă, câte o coloană pentru fiecare limită;
@@ -289,9 +308,27 @@ Norme (normspage)
     influențează generarea.
 
 
+Date completate de alții (phoneforms, assignmentsheet, optionssheet, optionspreview)
+  - Programul scrie un singur fișier HTML, fără nimic încărcat de pe internet. Pagina nu trimite
+    nimic singură: răspunsul este un mesaj sau un fișier .txt pe care îl trimite cel care
+    completează. Mesajul se poate citi și are la sfârșit un rând #FET:...# (JSON în base64).
+  - Pagina profesorilor: numele, numărul de ore și un tabel cu orele la care pot veni; cel puțin
+    atâtea ore libere câte ore are. Un nume care nu este în listă poate deveni profesor nou.
+    Răspunsurile sunt arătate întâi, câte o săptămână pentru fiecare.
+  - Pagina de încadrare: câte un rând pentru fiecare profesor, orele scrise sub clase, preluarea
+    orelor de la alt profesor, lista modificărilor. Se transmit numai diferențele, cu valorile de
+    dinainte; dacă datele s-au schimbat între timp, modificarea nu se face și este semnalată.
+    Același răspuns încărcat de două ori nu schimbă nimic a doua oară.
+  - Varianta Excel: un rând pentru fiecare profesor și materie, câte o coloană pentru fiecare
+    clasă, cu totaluri. Se citesc fișiere .xlsx și .ods. La citire se compară cu datele.
+  - În toate cazurile modificările ajung în tabelul din Introducere, unde se verifică și se
+    salvează. Activitățile rămase își păstrează ID-urile și blocările.
+
+
 Grupuri de profesori (teachergroups)
   - În Disponibilitate, Limite și Norme se poate alege un grup sau cei care predau o materie;
     primul rând se aplică atunci numai la ei.
+  - Un filtru după nume, și fără diacritice; primul rând se aplică numai la cei afișați.
   - Grupurile sunt păstrate ca un rând "FET-GROUPS: ..." în comentariile profesorilor, deci
     formatul fișierului nu se schimbă.
 
@@ -488,6 +525,8 @@ Diagnosticul, schimbările recomandate și variantele
     ore despărțite. Orele de pauză și cele în care profesorul nu este disponibil nu sunt
     socotite ferestre.
   - diagnosisform le arată într-o listă care rămâne deschisă lângă orar. Un clic arată locul.
+    Pentru fiecare rând se caută în fundal, câte 25 ms, dacă există o corectare (SwapSearch,
+    aceeași căutare ca în swapform): "mai bine", "posibil" sau "fără". 1 - 5 s la școlile încercate.
   - swapform încearcă pentru o activitate toate orele, cu lanțuri Kempe sau cu mutarea din
     orarul interactiv. Arată ce se îmbunătățește și ce se înrăutățește, cele mai bune întâi.
     Nicio propunere nu încalcă o constrângere de 100% (se verifică toate, cu fitness()).
@@ -497,6 +536,18 @@ Diagnosticul, schimbările recomandate și variantele
 Punctajul folosit la ordonare: 3 x suma ponderilor încălcate + 3 x ferestrele claselor +
 ferestrele profesorilor + zilele cu o oră + materiile repetate + 0,7 x zilele lungi +
 0,3 x zilele cu ore ale profesorilor. Este o alegere a mea și merită discutată.
+
+
+Pentru un singur profesor
+
+  - improveform cu lista de profesori: aceeași metodă, dar numai pentru ei; ceilalți nu primesc mai
+    multe ferestre sau zile, iar fiecare activitate mutată are un cost. De obicei 8 - 12 mutări.
+  - explainGap (în orarul interactiv): un clic pe o fereastră arată mutările de un pas care o
+    închid, cu efectul asupra celorlalți profesori.
+  - whatifform: orele indisponibile și limitele cerute sunt adăugate temporar, orarul este reparat,
+    apoi se arată ce s-a mutat și cine câștigă sau pierde. La renunțare, datele și orarul revin
+    exact cum erau.
+  - fairnessform: ferestre, zile, prima și ultima oră, zile cu o oră și zile lungi, față de medie.
 
 
 De ce nu se poate? (whyform)
@@ -625,6 +676,10 @@ Suplinirea: se aleg ziua și profesorii absenți. Pentru fiecare oră apar profe
 ordonați: predau materia, predau la clasă, au fereastră, au ore alături. Lista se poate copia
 sau salva în PDF. Orarul nu se schimbă.
 
+Mai multe zile (periodabsence): pentru fiecare oră dintr-o săptămână obișnuită se propune un
+suplinitor, de preferință același la toate orele unei clase la o materie. Zilele fără școală se
+debifează. Totul se poate scrie în registru pentru întreaga perioadă.
+
 Mutările (daymoves): cu opțiunea "Mută ore, dacă se poate", o oră fără profesor este închisă
 prin mutarea altor ore ale clasei, numai în ziua aceea: clasa vine mai târziu sau pleacă mai
 devreme. Se încearcă cel mult 3 mutări la rând. Nu apar ferestre noi la clase, iar profesorii și
@@ -680,6 +735,8 @@ Opțiuni:
   - câte o pagină pentru fiecare, sau toate la un loc, pentru perete;
   - A4 sau A3, culcat sau în picioare, cu sau fără culori;
   - mărimea orarului pe pagină, între 30% și 100%;
+  - zilele sus sau pe lateral; tabel de la stânga la dreapta sau de la dreapta la stânga (implicit
+    pentru limbile scrise așa); aceleași opțiuni sunt cerute și la exportul în Excel;
   - până la 6 orare pe pagină, titlu, un rând sub titlu, locul pentru două semnături și numărul
     de ore al fiecăruia.
 
@@ -719,7 +776,12 @@ Testat automat, cu interfața reală pe un ecran virtual (Ubuntu 24.04, compilat
   - copia fără nume și anul următor pe trei școli, unirea școlii Oradea cu școala demonstrativă:
     rezultatele au fost deschise și generate cu fet-cl oficial;
   - ziua refăcută: aproape 600 de cazuri pe trei școli, cu verificare independentă;
-  - orarul incomplet: programul oprit forțat în timpul generării, apoi pornit din nou.
+  - orarul incomplet: programul oprit forțat în timpul generării, apoi pornit din nou;
+  - paginile de completat: sute de modificări la întâmplare pe cinci școli, în Chrome, la mărimea
+    unui telefon și a unui calculator; după încărcare, datele au fost identice cu cele din pagină;
+  - încadrarea în Excel: sute de modificări la întâmplare, fără diferențe;
+  - marcajele din diagnostic, comparate cu soluțiile găsite de swapform pe trei școli;
+  - preferințele: fișierele au fost generate cu fet-cl oficial.
 
 Netestat:
   - un Windows adevărat: versiunea pentru Windows a fost compilată cu mingw-w64 (g++ 13) și
@@ -729,6 +791,7 @@ Netestat:
   - compilarea cu CMake (fișierele CMakeLists.txt sunt actualizate, dar am folosit numai
     qmake);
   - un calculator real cu multe nuclee și o imprimantă reală;
+  - paginile de completat pe un telefon adevărat, mai ales pe iPhone;
   - modurile Mornings-Afternoons, Block planning și Terms, pentru funcțiile noi;
   - folosirea îndelungată, de către utilizatori.
 
@@ -788,6 +851,7 @@ Modificările nu trebuie acceptate toate. În ordinea independenței lor:
   - Suplinirea, registrul și profesorii de serviciu: folosesc doar orarul generat.
   - Pagina pentru telefon: folosește rândurile din orarul interactiv.
   - Copia fără nume, unirea și anul următor: nu depind de restul interfeței.
+  - Paginile de completat și tabelele Excel pentru date: folosesc introducerea rapidă.
   - Fereastra principală: le folosește pe toate cele de mai sus.
 
 
